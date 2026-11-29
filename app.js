@@ -156,7 +156,7 @@
       necesitaHttps: "Abre esta app desde una dirección segura (https) en Safari.",
     },
   };
-  const VERSION_APP = "1.8";
+  const VERSION_APP = "1.9";
   let idioma = (() => {
     try {
       return localStorage.getItem("idioma") === "es" ? "es" : "en";
@@ -426,9 +426,12 @@
       let primero = null;
       app.innerHTML = `
         <div class="bloqueo">
-          <img src="iconos/icono-192.png" alt="" />
-          <h1 class="marca"><span class="marca-a">HARLYNK</span> <span class="marca-b">WORTH</span></h1>
-          <p class="tenue" id="instruccion">${t("crearInstr")}</p>
+          <div class="encabezado-marca">
+            <img src="iconos/icono-192.png" alt="" />
+            <h1 class="marca"><span class="marca-a">HARLYNK</span> <span class="marca-b">WORTH</span></h1>
+            <p class="por-harlynk">BY HARLYNK TECHNOLOGIES</p>
+          </div>
+          <p class="tenue centrado" id="instruccion">${t("crearInstr")}</p>
           <input id="c1" type="password" autocomplete="off" readonly aria-label="${t("codigo")}" />
           <div class="error" id="err"></div>
           ${tecladoHTML()}
@@ -471,9 +474,12 @@
     }
     app.innerHTML = `
       <div class="bloqueo">
-        <img src="iconos/icono-192.png" alt="" />
-        <h1 class="marca"><span class="marca-a">HARLYNK</span> <span class="marca-b">WORTH</span></h1>
-        <p class="tenue">${t("abrirInstr")}</p>
+        <div class="encabezado-marca">
+          <img src="iconos/icono-192.png" alt="" />
+          <h1 class="marca"><span class="marca-a">HARLYNK</span> <span class="marca-b">WORTH</span></h1>
+          <p class="por-harlynk">BY HARLYNK TECHNOLOGIES</p>
+        </div>
+        <p class="tenue centrado">${t("abrirInstr")}</p>
         <input id="cod" type="password" autocomplete="off" readonly aria-label="${t("codigo")}" />
         <div class="error" id="err"></div>
         ${tecladoHTML()}
