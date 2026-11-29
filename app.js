@@ -77,11 +77,11 @@
       respaldarAhora: "Back up now", restaurar: "Restore from backup", seguridad: "Security",
       cambiarCodigo: "Change code", exportarCSV: "Export to CSV (not encrypted)",
       borrarTodo: "Delete all data on this phone", idioma: "Language",
-      pie: "Patrimonio · test version {v}<br/>Your data never leaves this phone except in backups you make.",
+      pie: "Harlynk Worth · test version {v}<br/>Your data never leaves this phone except in backups you make.",
       tasaInvalida: "Invalid rate", guardado: "Saved",
       confirmaBorrarTodo: "This deletes EVERYTHING on this phone. Did you make a backup?",
       escribeBORRAR: "Type DELETE to confirm", palabraBorrar: "DELETE",
-      respaldoListo: "Backup ready", noEsRespaldo: "That file is not a Patrimonio backup",
+      respaldoListo: "Backup ready", noEsRespaldo: "That file is not a Harlynk Worth backup",
       restaurarTitulo: "Restore backup", restaurarInstr: "Backup from {f}. Enter the code you used when you created it.",
       codigoRespaldo: "Backup code", reemplaza: "This <strong>replaces</strong> all current data on this phone.",
       descifrando: "Decrypting…", respaldoRestaurado: "Backup restored", codigoRespaldoIncorrecto: "Incorrect code for this backup.",
@@ -139,11 +139,11 @@
       respaldarAhora: "Respaldar ahora", restaurar: "Restaurar desde respaldo", seguridad: "Seguridad",
       cambiarCodigo: "Cambiar código", exportarCSV: "Exportar a CSV (sin cifrar)",
       borrarTodo: "Borrar todos los datos de este teléfono", idioma: "Idioma",
-      pie: "Patrimonio · versión de prueba {v}<br/>Tus datos nunca salen del teléfono salvo en los respaldos que tú hagas.",
+      pie: "Harlynk Worth · versión de prueba {v}<br/>Tus datos nunca salen del teléfono salvo en los respaldos que tú hagas.",
       tasaInvalida: "Tasa inválida", guardado: "Guardado",
       confirmaBorrarTodo: "Esto borra TODO de este teléfono. ¿Hiciste un respaldo?",
       escribeBORRAR: "Escribe BORRAR para confirmar", palabraBorrar: "BORRAR",
-      respaldoListo: "Respaldo listo", noEsRespaldo: "Ese archivo no es un respaldo de Patrimonio",
+      respaldoListo: "Respaldo listo", noEsRespaldo: "Ese archivo no es un respaldo de Harlynk Worth",
       restaurarTitulo: "Restaurar respaldo", restaurarInstr: "Respaldo del {f}. Escribe el código que usabas cuando lo creaste.",
       codigoRespaldo: "Código del respaldo", reemplaza: "Esto <strong>reemplaza</strong> todos los datos actuales de este teléfono.",
       descifrando: "Descifrando…", respaldoRestaurado: "Respaldo restaurado", codigoRespaldoIncorrecto: "Código incorrecto para este respaldo.",
@@ -156,7 +156,7 @@
       necesitaHttps: "Abre esta app desde una dirección segura (https) en Safari.",
     },
   };
-  const VERSION_APP = "1.7";
+  const VERSION_APP = "1.8";
   let idioma = (() => {
     try {
       return localStorage.getItem("idioma") === "es" ? "es" : "en";
@@ -427,7 +427,7 @@
       app.innerHTML = `
         <div class="bloqueo">
           <img src="iconos/icono-192.png" alt="" />
-          <h1>Patrimonio</h1>
+          <h1 class="marca"><span class="marca-a">HARLYNK</span> <span class="marca-b">WORTH</span></h1>
           <p class="tenue" id="instruccion">${t("crearInstr")}</p>
           <input id="c1" type="password" autocomplete="off" readonly aria-label="${t("codigo")}" />
           <div class="error" id="err"></div>
@@ -472,7 +472,7 @@
     app.innerHTML = `
       <div class="bloqueo">
         <img src="iconos/icono-192.png" alt="" />
-        <h1>Patrimonio</h1>
+        <h1 class="marca"><span class="marca-a">HARLYNK</span> <span class="marca-b">WORTH</span></h1>
         <p class="tenue">${t("abrirInstr")}</p>
         <input id="cod" type="password" autocomplete="off" readonly aria-label="${t("codigo")}" />
         <div class="error" id="err"></div>
@@ -1140,7 +1140,7 @@
     const copia = { ...datos, ajustes: { ...datos.ajustes, ultimoRespaldo: new Date().toISOString() } };
     const { iv, ct } = await cifrar(llave, copia);
     const contenido = JSON.stringify({ app: "patrimonio", tipo: "respaldo", v: 1, creado: new Date().toISOString(), sal: b64(sal), iv, ct });
-    const ok = await compartirOBajar(`patrimonio-respaldo-${hoy()}.json`, contenido, "application/json");
+    const ok = await compartirOBajar(`harlynk-worth-backup-${hoy()}.json`, contenido, "application/json");
     if (ok) {
       datos.ajustes.ultimoRespaldo = copia.ajustes.ultimoRespaldo;
       await guardarDatos();
@@ -1226,7 +1226,7 @@
     for (const c of datos.cuentas)
       for (const v of c.valores) filas.push([c.nombre, nombreTipo(c.tipo), t(`clase.${TIPOS[c.tipo].clase}`), c.moneda, v.fecha, v.valor]);
     const csv = filas.map((f) => f.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
-    compartirOBajar(`patrimonio-${hoy()}.csv`, "﻿" + csv, "text/csv");
+    compartirOBajar(`harlynk-worth-${hoy()}.csv`, "﻿" + csv, "text/csv");
   }
 
   // ───────────────────────── Privacidad y bloqueo automático ─────────────────────────
@@ -1245,7 +1245,7 @@
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
   if (!window.crypto?.subtle) {
-    $("#app").innerHTML = `<div class="bloqueo"><h1>Patrimonio</h1><p class="tenue">${t("necesitaHttps")}</p></div>`;
+    $("#app").innerHTML = `<div class="bloqueo"><h1 class="marca"><span class="marca-a">HARLYNK</span> <span class="marca-b">WORTH</span></h1><p class="tenue">${t("necesitaHttps")}</p></div>`;
   } else {
     pintarBloqueo();
   }

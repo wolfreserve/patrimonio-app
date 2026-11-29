@@ -1,6 +1,6 @@
 // Guarda la app en el teléfono para que abra sin internet.
 // Solo guarda los archivos de la app, nunca tus datos (esos viven cifrados en IndexedDB).
-const VERSION = "patrimonio-v8";
+const VERSION = "patrimonio-v9";
 const ARCHIVOS = [
   "./",
   "./index.html",
@@ -10,6 +10,8 @@ const ARCHIVOS = [
   "./iconos/icono-192.png",
   "./iconos/icono-512.png",
   "./iconos/apple-touch-icon.png",
+  "./fuentes/montserrat-latin-800-normal.woff2",
+  "./fuentes/montserrat-latin-500-italic.woff2",
 ];
 
 self.addEventListener("install", (e) => {

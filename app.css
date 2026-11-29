@@ -215,3 +215,10 @@ body.privado #app { filter: blur(24px); }
 .seccion-pasivo .lista::before { background: linear-gradient(180deg, #f87171, #b91c1c); }
 .seccion-activo .lista { background: linear-gradient(90deg, rgba(52, 211, 153, 0.05), transparent 40%), var(--tarjeta); }
 .seccion-pasivo .lista { background: linear-gradient(90deg, rgba(248, 113, 113, 0.05), transparent 40%), var(--tarjeta); }
+
+/* ── Marca Harlynk Worth ── */
+@font-face { font-family: "Montserrat"; font-weight: 800; font-style: normal; font-display: swap; src: url("fuentes/montserrat-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 500; font-style: italic; font-display: swap; src: url("fuentes/montserrat-latin-500-italic.woff2") format("woff2"); }
+.marca { font-family: "Montserrat", sans-serif; font-size: 30px; letter-spacing: 3px; line-height: 1.1; margin: 0 0 10px; }
+.marca-a { font-weight: 800; color: #ffffff; }
+.marca-b { font-style: italic; font-weight: 500; color: #8b7ce0; }
