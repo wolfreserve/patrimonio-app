@@ -265,3 +265,25 @@ body.privado #app { filter: blur(24px); }
 .tut-puntos { display: flex; justify-content: center; gap: 8px; margin-bottom: 18px; }
 .tut-puntos i { width: 8px; height: 8px; border-radius: 99px; background: #3a4258; transition: width 0.25s; }
 .tut-puntos i.activo { width: 24px; background: var(--verde); }
+
+/* ── 2.1: montos ocultos, metas, proyección, documentos, recordatorios, legal ── */
+.cabeza-botones { display: flex; gap: 10px; }
+.aviso-pendiente { border-color: rgba(251, 191, 36, 0.45); color: #fcd34d; }
+.por-actualizar { font-size: 11px; font-weight: 600; color: #fcd34d; background: rgba(251, 191, 36, 0.12); border-radius: 99px; padding: 2px 8px; vertical-align: middle; }
+.meta { width: 100%; text-align: left; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 14px; padding: 14px; margin: 12px 0; cursor: pointer; }
+.meta .nombre { font-weight: 600; }
+.meta-barra { height: 10px; margin: 10px 0 8px; }
+.meta-barra > i { background: linear-gradient(90deg, #059669, #34d399); }
+.meta-estado { font-size: 14px; font-weight: 600; margin-top: 6px; }
+.proyeccion { margin: 14px 0 6px; border-top: 1px solid var(--borde); }
+.proyeccion .fila { padding: 11px 2px; border-bottom: 1px solid var(--borde); }
+.proyeccion .num { font-weight: 700; }
+textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--borde); background: var(--tarjeta-2); font: inherit; color: inherit; resize: vertical; }
+.doc-nombre { word-break: break-all; padding-right: 10px; }
+.mini.abrir-doc { color: var(--acento); }
+.interruptor { display: flex; align-items: center; gap: 10px; color: var(--texto); font-size: 15px; margin: 10px 0 4px; }
+.interruptor input { width: 22px; height: 22px; accent-color: var(--verde); }
+.legal h3 { font-size: 16px; margin: 18px 0 6px; }
+.legal p, .legal li { color: #c3c9d6; font-size: 14px; line-height: 1.55; }
+.legal ul { padding-left: 20px; }
+.dos { align-items: end; }

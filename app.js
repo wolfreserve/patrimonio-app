@@ -92,6 +92,70 @@
       confirmaCSV: "The CSV is NOT encrypted: anyone who opens it will see your numbers. Continue?",
       csvCabecera: ["account", "type", "class", "currency", "date", "value"],
       necesitaHttps: "Open this app from a secure (https) address in Safari.",
+      "metas": "Goals",
+      "mostrarMontos": "Show amounts",
+      "ocultarMontos": "Hide amounts",
+      "tasasAuto": "Update rates automatically (daily)",
+      "tasasActualizadas": "Updated {f}",
+      "actualizarTasas": "Update rates now",
+      "tasasListas": "Rates updated",
+      "tasasError": "Couldn't update the rates. Check your connection.",
+      "recordatorios": "Reminders",
+      "recordarCada": "Remind me to update my values",
+      "cadaSemana": "Every week",
+      "cadaDosSemanas": "Every 2 weeks",
+      "cadaMes": "Every month",
+      "nunca": "Never",
+      "recordatorioAyuda": "The app marks accounts that are due. To get a notification, add the reminder to your phone's calendar.",
+      "agregarCalendario": "Add reminder to my calendar",
+      "icsTitulo": "Update Harlynk Worth",
+      "icsTexto": "Update the values of your accounts to keep your net worth history accurate.",
+      "pendientesN": "{n} accounts not updated in {d}+ days · Update now",
+      "pendientes1": "1 account not updated in {d}+ days · Update now",
+      "porActualizar": "Update due",
+      "docsCorto": "docs",
+      "privacidad": "Privacy policy",
+      "terminos": "Terms of use",
+      "borradorLegal": "Draft: to be reviewed by a lawyer before the public launch.",
+      "cerrar": "Close",
+      "textoPrivacidad": "<p><strong>Last updated:</strong> November 2026</p>\n<h3>Summary</h3><p>Harlynk Worth keeps your financial information on your own device, encrypted. Harlynk Technologies does not have servers that receive, store or read your data.</p>\n<h3>What the app stores</h3><p>Your email (as your username), country, preferences, the accounts and values you enter, your goals, notes and the documents you attach. Everything except your email, country and language is encrypted on your device with AES-256. Your password and PIN are never stored.</p>\n<h3>What leaves your device</h3><ul><li><strong>Exchange rates:</strong> once a day the app downloads public exchange rates from ExchangeRate-API. That request contains no personal data, but the provider can see your IP address.</li><li><strong>Backups:</strong> only when you make one, and only to the place you choose (for example Google Drive). Backups are encrypted with your password.</li></ul>\n<h3>What we don't do</h3><p>No ads, no tracking or analytics, and we never sell or share your data.</p>\n<h3>Deleting your data</h3><p>Settings → Delete all data on this phone erases everything immediately. Backups you saved elsewhere must be deleted there.</p>\n<h3>Children</h3><p>The app is not intended for people under 18.</p>\n<h3>Changes</h3><p>If this policy changes, the app will show the new version.</p>\n<h3>Contact</h3><p>Harlynk Technologies · [contact email pending]</p>",
+      "textoTerminos": "<p><strong>Last updated:</strong> November 2026</p>\n<h3>1. The service</h3><p>Harlynk Worth is a personal tool to record and track your net worth. It is provided by Harlynk Technologies.</p>\n<h3>2. Not financial advice</h3><p>Figures, projections and goals are estimates based on the data you enter. They are not financial, tax, legal or investment advice.</p>\n<h3>3. Your responsibility</h3><p>You are responsible for the accuracy of your data, for keeping your password, PIN and device safe, and for making backups. Without your password, your data and backups cannot be recovered.</p>\n<h3>4. Exchange rates</h3><p>Rates come from a third party, are updated once a day and may differ from those of your bank.</p>\n<h3>5. Availability</h3><p>The app is provided \"as is\", without warranties. We may change or discontinue features.</p>\n<h3>6. Limitation of liability</h3><p>To the extent permitted by law, Harlynk Technologies is not liable for losses arising from the use of the app, including data loss.</p>\n<h3>7. Governing law</h3><p>These terms are governed by the laws of the State of Florida, USA.</p>\n<h3>8. Changes</h3><p>We may update these terms; continuing to use the app means you accept the new version.</p>",
+      "metasTitulo": "Your goals",
+      "metaLograda": "Goal reached",
+      "metaSinEstimado": "Not reachable with the current projection",
+      "metaEstimado": "Estimated: {f}",
+      "aTiempo": "on track",
+      "atrasado": "behind schedule",
+      "metaPara": "by {f}",
+      "faltan": "{v} to go",
+      "sinMetas": "Set a net worth goal and see how close you are.",
+      "nuevaMeta": "New goal",
+      "editarMeta": "Edit goal",
+      "eliminarMeta": "Delete goal",
+      "confirmaEliminarMeta": "Delete the goal \"{n}\"?",
+      "ejemploMeta": "E.g. First million, Retirement",
+      "montoMeta": "Net worth goal",
+      "fechaMeta": "Target date (optional)",
+      "proyeccion": "Projection",
+      "proyeccionInstr": "Estimate your future net worth with a monthly contribution and an annual return.",
+      "aporteMensual": "Monthly contribution",
+      "rendimientoAnual": "Annual return (%)",
+      "tuTendencia": "Your trend over the last year: {v} per month.",
+      "usarTendencia": "Use my trend",
+      "sinTendencia": "Your trend appears after 2 months of history.",
+      "calcular": "Calculate",
+      "enAnios": "In {n} year(s)",
+      "avisoProyeccion": "Estimate only, not financial advice. It applies the same return to your whole net worth.",
+      "notas": "Notes",
+      "notasPlaceholder": "E.g. account number ending in 4417, advisor, conditions",
+      "guardarNotas": "Save notes",
+      "documentos": "Documents",
+      "sinDocumentos": "Attach statements, deeds or contracts (PDF or image, up to 8 MB). They are stored encrypted.",
+      "agregarDoc": "Attach document",
+      "abrirDoc": "Open",
+      "docGrande": "The file is larger than 8 MB.",
+      "docAgregado": "Document attached",
+      "confirmaBorrarDoc": "Delete \"{n}\"?",
       "bienvenidaTitulo": "Your net worth, private and secure.",
       "crearCuenta": "Create account",
       "registroTitulo": "Create your account",
@@ -227,6 +291,70 @@
       confirmaCSV: "El CSV NO va cifrado: cualquiera que lo abra verá tus cifras. ¿Continuar?",
       csvCabecera: ["cuenta", "tipo", "clase", "moneda", "fecha", "valor"],
       necesitaHttps: "Abre esta app desde una dirección segura (https) en Safari.",
+      "metas": "Metas",
+      "mostrarMontos": "Mostrar montos",
+      "ocultarMontos": "Ocultar montos",
+      "tasasAuto": "Actualizar tasas automáticamente (a diario)",
+      "tasasActualizadas": "Actualizadas {f}",
+      "actualizarTasas": "Actualizar tasas ahora",
+      "tasasListas": "Tasas actualizadas",
+      "tasasError": "No se pudieron actualizar las tasas. Revisa tu conexión.",
+      "recordatorios": "Recordatorios",
+      "recordarCada": "Recordarme actualizar mis valores",
+      "cadaSemana": "Cada semana",
+      "cadaDosSemanas": "Cada 2 semanas",
+      "cadaMes": "Cada mes",
+      "nunca": "Nunca",
+      "recordatorioAyuda": "La app marca las cuentas pendientes. Para recibir una notificación, agrega el recordatorio al calendario de tu teléfono.",
+      "agregarCalendario": "Agregar recordatorio a mi calendario",
+      "icsTitulo": "Actualizar Harlynk Worth",
+      "icsTexto": "Actualiza los valores de tus cuentas para mantener al día la historia de tu patrimonio.",
+      "pendientesN": "{n} cuentas sin actualizar hace más de {d} días · Actualizar",
+      "pendientes1": "1 cuenta sin actualizar hace más de {d} días · Actualizar",
+      "porActualizar": "Por actualizar",
+      "docsCorto": "docs",
+      "privacidad": "Política de privacidad",
+      "terminos": "Términos de uso",
+      "borradorLegal": "Borrador: debe revisarlo un abogado antes del lanzamiento al público.",
+      "cerrar": "Cerrar",
+      "textoPrivacidad": "<p><strong>Última actualización:</strong> noviembre de 2026</p>\n<h3>Resumen</h3><p>Harlynk Worth guarda tu información financiera en tu propio dispositivo, cifrada. Harlynk Technologies no tiene servidores que reciban, guarden o lean tus datos.</p>\n<h3>Qué guarda la app</h3><p>Tu correo (como usuario), país, preferencias, las cuentas y valores que registras, tus metas, notas y los documentos que adjuntas. Todo, salvo tu correo, país e idioma, se cifra en tu dispositivo con AES-256. Tu contraseña y tu PIN nunca se guardan.</p>\n<h3>Qué sale de tu dispositivo</h3><ul><li><strong>Tasas de cambio:</strong> una vez al día la app descarga tasas públicas de ExchangeRate-API. Esa consulta no lleva datos personales, pero el proveedor puede ver tu dirección IP.</li><li><strong>Respaldos:</strong> solo cuando tú los haces, y solo al lugar que eliges (por ejemplo Google Drive). Los respaldos van cifrados con tu contraseña.</li></ul>\n<h3>Lo que no hacemos</h3><p>Sin anuncios, sin rastreo ni analítica, y nunca vendemos ni compartimos tus datos.</p>\n<h3>Borrar tus datos</h3><p>Ajustes → Borrar todos los datos de este teléfono elimina todo de inmediato. Los respaldos que guardaste en otro lugar se borran allí.</p>\n<h3>Menores de edad</h3><p>La app no está dirigida a menores de 18 años.</p>\n<h3>Cambios</h3><p>Si esta política cambia, la app mostrará la nueva versión.</p>\n<h3>Contacto</h3><p>Harlynk Technologies · [correo de contacto pendiente]</p>",
+      "textoTerminos": "<p><strong>Última actualización:</strong> noviembre de 2026</p>\n<h3>1. El servicio</h3><p>Harlynk Worth es una herramienta personal para registrar y seguir tu patrimonio neto. La ofrece Harlynk Technologies.</p>\n<h3>2. No es asesoría financiera</h3><p>Las cifras, proyecciones y metas son estimaciones basadas en los datos que registras. No son asesoría financiera, fiscal, legal ni de inversión.</p>\n<h3>3. Tu responsabilidad</h3><p>Eres responsable de que tus datos sean correctos, de cuidar tu contraseña, tu PIN y tu dispositivo, y de hacer respaldos. Sin tu contraseña, tus datos y respaldos no se pueden recuperar.</p>\n<h3>4. Tasas de cambio</h3><p>Las tasas vienen de un tercero, se actualizan una vez al día y pueden diferir de las de tu banco.</p>\n<h3>5. Disponibilidad</h3><p>La app se ofrece \"tal cual\", sin garantías. Podemos cambiar o retirar funciones.</p>\n<h3>6. Limitación de responsabilidad</h3><p>En la medida que permita la ley, Harlynk Technologies no responde por pérdidas derivadas del uso de la app, incluida la pérdida de datos.</p>\n<h3>7. Ley aplicable</h3><p>Estos términos se rigen por las leyes del estado de Florida, EE. UU.</p>\n<h3>8. Cambios</h3><p>Podemos actualizar estos términos; seguir usando la app significa que aceptas la nueva versión.</p>",
+      "metasTitulo": "Tus metas",
+      "metaLograda": "Meta lograda",
+      "metaSinEstimado": "No se alcanza con la proyección actual",
+      "metaEstimado": "Estimado: {f}",
+      "aTiempo": "vas a tiempo",
+      "atrasado": "vas atrasado",
+      "metaPara": "para {f}",
+      "faltan": "Faltan {v}",
+      "sinMetas": "Ponte una meta de patrimonio y mira qué tan cerca estás.",
+      "nuevaMeta": "Nueva meta",
+      "editarMeta": "Editar meta",
+      "eliminarMeta": "Eliminar meta",
+      "confirmaEliminarMeta": "¿Eliminar la meta \"{n}\"?",
+      "ejemploMeta": "Ej. Primer millón, Retiro",
+      "montoMeta": "Meta de patrimonio",
+      "fechaMeta": "Fecha objetivo (opcional)",
+      "proyeccion": "Proyección",
+      "proyeccionInstr": "Estima tu patrimonio futuro con un aporte mensual y un rendimiento anual.",
+      "aporteMensual": "Aporte mensual",
+      "rendimientoAnual": "Rendimiento anual (%)",
+      "tuTendencia": "Tu tendencia del último año: {v} al mes.",
+      "usarTendencia": "Usar mi tendencia",
+      "sinTendencia": "Tu tendencia aparece con 2 meses de historia.",
+      "calcular": "Calcular",
+      "enAnios": "En {n} año(s)",
+      "avisoProyeccion": "Solo es una estimación, no asesoría financiera. Aplica el mismo rendimiento a todo tu patrimonio.",
+      "notas": "Notas",
+      "notasPlaceholder": "Ej. cuenta terminada en 4417, asesor, condiciones",
+      "guardarNotas": "Guardar notas",
+      "documentos": "Documentos",
+      "sinDocumentos": "Adjunta estados de cuenta, escrituras o contratos (PDF o imagen, hasta 8 MB). Se guardan cifrados.",
+      "agregarDoc": "Adjuntar documento",
+      "abrirDoc": "Abrir",
+      "docGrande": "El archivo pesa más de 8 MB.",
+      "docAgregado": "Documento adjuntado",
+      "confirmaBorrarDoc": "¿Borrar \"{n}\"?",
       "bienvenidaTitulo": "Tu patrimonio, privado y seguro.",
       "crearCuenta": "Crear cuenta",
       "registroTitulo": "Crea tu cuenta",
@@ -302,7 +430,7 @@
       "tut5Texto": "Todo está cifrado en tu teléfono. Desbloquea con tu PIN o Face ID, y respalda en Google Drive desde Ajustes: los respaldos quedan protegidos con tu contraseña.",
     },
   };
-  const VERSION_APP = "2.0";
+  const VERSION_APP = "2.1";
   let idioma = (() => {
     try {
       return localStorage.getItem("idioma") === "es" ? "es" : "en";
@@ -348,10 +476,19 @@
     `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const hoy = () => isoLocal(new Date());
   const nuevoId = () => crypto.randomUUID();
-  const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+  const b64 = (buf) => {
+    const u = new Uint8Array(buf);
+    let s = "";
+    for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000));
+    return btoa(s);
+  };
   const desdeB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
   function dinero(valor, moneda, decimales = 0) {
+    if (montosOcultos()) return dineroBase(0, moneda, 0).replace(/[\d.,\s]+/, "•••••");
+    return dineroBase(valor, moneda, decimales);
+  }
+  function dineroBase(valor, moneda, decimales) {
     return new Intl.NumberFormat(t("locale"), {
       style: "currency",
       currency: moneda,
@@ -406,6 +543,14 @@
         t.objectStore("kv").put(v, k);
         t.oncomplete = () => ok();
         t.onerror = () => mal(t.error);
+      });
+    },
+    async limpiar() {
+      const db = await this.abrir();
+      return new Promise((ok) => {
+        const t = db.transaction("kv", "readwrite");
+        t.objectStore("kv").clear();
+        t.oncomplete = () => ok();
       });
     },
     async borrar(k) {
@@ -1041,6 +1186,9 @@
 
   // ───────────────────────── Íconos ─────────────────────────
   const ICONO = {
+    metas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
+    ojo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    ojoCerrado: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18M10.6 5.1A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',
     bio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 3H5a2 2 0 0 0-2 2v2M17 3h2a2 2 0 0 1 2 2v2M7 21H5a2 2 0 0 1-2-2v-2M17 21h2a2 2 0 0 0 2-2v-2"/><path d="M9 9v1.5M15 9v1.5M12 9v4.5h-1M9.5 16.5c1.5 1 3.5 1 5 0"/></svg>',
     tut1: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40h32M12 40V22M20 40V14M28 40V18M36 40V8"/></svg>',
     tut2: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="7" y="11" width="34" height="26" rx="5"/><path d="M7 19h34M24 25v8M20 29h8"/></svg>',
@@ -1058,13 +1206,15 @@
     vista = "resumen";
     pintarNav();
     pintar();
+    // Tasas de cambio del día, en segundo plano.
+    actualizarTasas().then((cambio) => cambio && datos && ["resumen", "cuentas"].includes(vista) && !$("#hoja").offsetParent && pintar());
   }
 
   function pintarNav() {
     document.querySelector(".nav")?.remove();
     const nav = document.createElement("nav");
     nav.className = "nav";
-    nav.innerHTML = ["resumen", "cuentas", "ajustes"]
+    nav.innerHTML = ["resumen", "cuentas", "metas", "ajustes"]
       .map((v) => `<button data-v="${v}">${ICONO[v]}${t(v)}</button>`)
       .join("");
     document.body.appendChild(nav);
@@ -1076,15 +1226,20 @@
     $(".flotante")?.remove();
     if (vista === "resumen") pintarResumen();
     else if (vista === "cuentas") pintarCuentas();
+    else if (vista === "metas") pintarMetas();
     else pintarAjustes();
     window.scrollTo(0, 0);
   }
 
   function cabeza(titulo) {
-    return `<div class="cabeza"><h1>${titulo}</h1><button class="icono-btn" id="candado" aria-label="${t("bloquear")}">${ICONO.candado}</button></div>`;
+    const oculto = montosOcultos();
+    return `<div class="cabeza"><h1>${titulo}</h1><div class="cabeza-botones">
+      <button class="icono-btn" id="ojo" aria-label="${oculto ? t("mostrarMontos") : t("ocultarMontos")}" aria-pressed="${oculto}">${oculto ? ICONO.ojoCerrado : ICONO.ojo}</button>
+      <button class="icono-btn" id="candado" aria-label="${t("bloquear")}">${ICONO.candado}</button></div></div>`;
   }
   function conectarCandado() {
     $("#candado").onclick = bloquear;
+    $("#ojo").onclick = alternarMontos;
   }
 
   // ── Resumen
@@ -1151,6 +1306,7 @@
       ${cabeza(t("resumen"))}
       <div class="contenedor">
         ${avisoTasas()}
+        ${avisoPendientes()}
         ${sinRespaldo ? `<button class="btn secundario" id="ir-respaldo">${t("sinRespaldoN", { n: DIAS_RECORDAR_RESPALDO })}</button>` : ""}
         ${
           datos.cuentas.length
@@ -1185,6 +1341,7 @@
     $("#primera") && ($("#primera").onclick = () => hojaCuenta());
     $("#ir-respaldo") && ($("#ir-respaldo").onclick = respaldar);
     conectarAvisoTasas();
+    conectarAvisoPendientes();
     if (datos.cuentas.length) {
       $$(".rango").forEach(
         (b) =>
@@ -1422,9 +1579,11 @@
         .map((tipo) => ({ tipo, cuentas: datos.cuentas.filter((c) => c.tipo === tipo) }))
         .filter((g) => g.cuentas.length);
 
+    const pendientes = new Set(cuentasPendientes().map((c) => c.id));
     const item = (c) => {
       const ult = [...c.valores].sort((a, b) => a.fecha.localeCompare(b.fecha)).at(-1);
-      return `<button class="item" data-id="${esc(c.id)}"><div class="fila"><span class="nombre">${esc(c.nombre)}</span><span class="num monto">${dinero(valorActual(c), c.moneda)}</span></div>
+      const extra = `${pendientes.has(c.id) ? ` <span class="por-actualizar">${t("porActualizar")}</span>` : ""}${(c.documentos || []).length ? ` <span class="tenue">· ${c.documentos.length} ${t("docsCorto")}</span>` : ""}`;
+      return `<button class="item" data-id="${esc(c.id)}"><div class="fila"><span class="nombre">${esc(c.nombre)}${extra}</span><span class="num monto">${dinero(valorActual(c), c.moneda)}</span></div>
         <div class="fila tenue"><span>${ult ? esc(t("actualizado", { f: fechaCorta(ult.fecha) })) : t("sinValor")}</span><span>${c.moneda !== base ? "≈ " + dinero(valorBase(c), base) : ""}</span></div></button>`;
     };
     const seccion = (clase, titulo, total) => {
@@ -1577,8 +1736,10 @@
           (h, i) => `<div class="historial-fila"><span>${esc(fechaCorta(h.fecha))}</span><span class="num">${dinero(h.valor, c.moneda, 2)} ${hist.length > 1 ? `<button class="mini" data-i="${i}" aria-label="${t("borrarRegistro")}">${t("borrar")}</button>` : ""}</span></div>`,
         )
         .join("")}</div>
+      ${seccionNotasDocs(c)}
       <button class="btn secundario" id="editar">${t("editarCuenta")}</button>
       <button class="btn peligro" id="eliminar">${t("eliminarCuenta")}</button>`);
+    conectarNotasDocs(c, () => hojaDetalle(id));
     $("#act").onclick = async () => {
       const valor = leerNumero($("#v").value);
       const fecha = $("#f").value || hoy();
@@ -1591,12 +1752,12 @@
       aviso(t("valorActualizado"));
       pintar();
     };
-    $$(".mini").forEach(
+    $$("#hist .mini").forEach(
       (b) =>
         (b.onclick = async () => {
-          const reg = hist[Number(b.dataset.i)];
-          if (!confirm(t("confirmaBorrarRegistro", { f: fechaCorta(reg.fecha) }))) return;
-          c.valores = c.valores.filter((x) => x !== reg);
+          const fila = hist[Number(b.dataset.i)];
+          if (!confirm(t("confirmaBorrarRegistro", { f: fechaCorta(fila.fecha) }))) return;
+          c.valores = c.valores.filter((x) => x !== fila);
           await guardarDatos();
           hojaDetalle(id);
           pintar();
@@ -1605,12 +1766,330 @@
     $("#editar").onclick = () => hojaCuenta(id);
     $("#eliminar").onclick = async () => {
       if (!confirm(t("confirmaEliminar", { n: c.nombre }))) return;
+      for (const d of c.documentos || []) await almacen.borrar(`doc:${d.id}`);
       datos.cuentas = datos.cuentas.filter((x) => x.id !== id);
       await guardarDatos();
       cerrarHoja();
       aviso(t("cuentaEliminada"));
       pintar();
     };
+  }
+
+  // ───────────────────────── Ocultar montos ─────────────────────────
+  const montosOcultos = () => !!datos?.ajustes?.ocultarMontos;
+  async function alternarMontos() {
+    datos.ajustes.ocultarMontos = !datos.ajustes.ocultarMontos;
+    await guardarDatos();
+    pintar();
+  }
+
+  // ───────────────────────── Tasas de cambio automáticas ─────────────────────────
+  // Fuente pública y gratuita (una vez al día). Solo se descargan tasas: no se envía ningún dato tuyo.
+  const URL_TASAS = "https://open.er-api.com/v6/latest/USD";
+  async function actualizarTasas(forzar) {
+    const a = datos.ajustes;
+    if (a.tasasAuto === false && !forzar) return false;
+    if (!forzar && a.tasasActualizadas && Date.now() - Date.parse(a.tasasActualizadas) < 20 * 3600e3) return false;
+    try {
+      const r = await fetch(URL_TASAS, { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" });
+      const j = await r.json();
+      if (j.result !== "success" || typeof j.rates !== "object") throw new Error();
+      let cambios = 0;
+      for (const m of MONEDAS) {
+        const v = Number(j.rates[m]);
+        if (m !== "USD" && Number.isFinite(v) && v > 0) {
+          a.tasas[m] = v;
+          cambios++;
+        }
+      }
+      if (!cambios || !datos) return false;
+      a.tasasActualizadas = new Date().toISOString();
+      await guardarDatos();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  // ───────────────────────── Recordatorios ─────────────────────────
+  const diasRecordatorio = () => Number(datos.ajustes.recordatorio ?? 30);
+  /** Cuentas que no se actualizan desde hace más días de los elegidos. */
+  function cuentasPendientes() {
+    const n = diasRecordatorio();
+    if (!n) return [];
+    const limite = isoLocal(new Date(Date.now() - n * 864e5));
+    return datos.cuentas.filter((c) => {
+      const ult = [...c.valores].sort((a, b) => a.fecha.localeCompare(b.fecha)).at(-1);
+      return !ult || ult.fecha < limite;
+    });
+  }
+  const avisoPendientes = () => {
+    const p = cuentasPendientes();
+    return p.length ? `<button class="btn secundario aviso-pendiente" id="ir-pendientes">${esc(t(p.length === 1 ? "pendientes1" : "pendientesN", { n: p.length, d: diasRecordatorio() }))}</button>` : "";
+  };
+  function conectarAvisoPendientes() {
+    $("#ir-pendientes") && ($("#ir-pendientes").onclick = () => ((vista = "cuentas"), pintar()));
+  }
+  /** Evento repetitivo para el Calendario del teléfono, con alerta: funciona sin servidor. */
+  function recordatorioCalendario() {
+    const n = diasRecordatorio() || 30;
+    const regla = n === 7 ? "FREQ=WEEKLY" : n === 14 ? "FREQ=WEEKLY;INTERVAL=2" : "FREQ=MONTHLY";
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    const fecha = isoLocal(d).replaceAll("-", "");
+    const sello = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+    const ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Harlynk Technologies//Harlynk Worth//ES", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
+      `UID:${nuevoId()}@harlynk-worth`, `DTSTAMP:${sello}`, `DTSTART:${fecha}T090000`, `DTEND:${fecha}T091500`, `RRULE:${regla}`,
+      `SUMMARY:${t("icsTitulo")}`, `DESCRIPTION:${t("icsTexto")}`, `URL:${location.origin}${location.pathname}`,
+      "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${t("icsTitulo")}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR",
+    ].join("\r\n");
+    compartirOBajar("harlynk-worth-reminder.ics", ics, "text/calendar");
+  }
+
+  // ───────────────────────── Metas y proyección ─────────────────────────
+  /** Cambio mensual promedio del patrimonio en los últimos 12 meses (null si hay poca historia). */
+  function tendenciaMensual() {
+    const desde = isoLocal(new Date(Date.now() - 365 * 864e5));
+    const h = historialNeto().filter((p) => p.fecha >= desde);
+    const pts = h.length ? h : historialNeto();
+    if (pts.length < 2) return null;
+    const dias = (Date.parse(totalesHoyFecha()) - Date.parse(pts[0].fecha)) / 864e5;
+    if (dias < 60) return null;
+    return (totales().neto - pts[0].neto) / (dias / 30.44);
+  }
+  const totalesHoyFecha = () => hoy();
+  function proyectar(meses, inicial, aporte, anual) {
+    const r = Math.pow(1 + anual / 100, 1 / 12) - 1;
+    const f = Math.pow(1 + r, meses);
+    return r === 0 ? inicial + aporte * meses : inicial * f + (aporte * (f - 1)) / r;
+  }
+  function mesesHasta(meta, inicial, aporte, anual) {
+    if (inicial >= meta) return 0;
+    for (let n = 1; n <= 1200; n++) if (proyectar(n, inicial, aporte, anual) >= meta) return n;
+    return null;
+  }
+  const mesYAnio = (meses) => {
+    const d = new Date();
+    d.setMonth(d.getMonth() + meses);
+    return d.toLocaleDateString(t("locale"), { month: "long", year: "numeric" });
+  };
+
+  function pintarMetas() {
+    const base = datos.ajustes.monedaBase;
+    const neto = totales().neto;
+    const pr = (datos.ajustes.proyeccion ||= { aporte: 0, rendimiento: 6 });
+    const tendencia = tendenciaMensual();
+    const plazos = [1, 5, 10, 20];
+    datos.metas ||= [];
+    $("#app").innerHTML = `
+      ${cabeza(t("metas"))}
+      <div class="contenedor con-flotante">
+        <div class="tarjeta hero">
+          <div class="etiqueta">${t("metasTitulo")}</div>
+          ${
+            datos.metas.length
+              ? datos.metas
+                  .map((m) => {
+                    const pct = m.monto > 0 ? Math.max(0, Math.min(100, (neto / m.monto) * 100)) : 0;
+                    const n = mesesHasta(m.monto, neto, pr.aporte, pr.rendimiento);
+                    let estado = "";
+                    if (neto >= m.monto) estado = `<span class="sube">${t("metaLograda")}</span>`;
+                    else if (n === null) estado = `<span class="tenue">${t("metaSinEstimado")}</span>`;
+                    else {
+                      const llegada = mesYAnio(n);
+                      const aTiempo = !m.fecha || isoLocal(new Date(new Date().setMonth(new Date().getMonth() + n))) <= m.fecha;
+                      estado = `<span class="${aTiempo ? "sube" : "baja"}">${esc(t("metaEstimado", { f: llegada }))}${m.fecha ? ` · ${aTiempo ? t("aTiempo") : t("atrasado")}` : ""}</span>`;
+                    }
+                    return `<button class="meta" data-id="${esc(m.id)}">
+                      <div class="fila"><span class="nombre">${esc(m.nombre)}</span><span class="num">${dinero(m.monto, base)}</span></div>
+                      <div class="barra meta-barra"><i data-ancho="${pct.toFixed(2)}"></i></div>
+                      <div class="fila tenue"><span class="num">${pct.toFixed(1)}%${m.fecha ? ` · ${esc(t("metaPara", { f: fechaCorta(m.fecha) }))}` : ""}</span><span class="num">${neto < m.monto ? esc(t("faltan", { v: dinero(m.monto - neto, base) })) : ""}</span></div>
+                      <div class="meta-estado">${estado}</div>
+                    </button>`;
+                  })
+                  .join("")
+              : `<p class="tenue">${t("sinMetas")}</p>`
+          }
+          <button class="btn" id="nueva-meta">${t("nuevaMeta")}</button>
+        </div>
+
+        <div class="tarjeta">
+          <div class="etiqueta">${t("proyeccion")}</div>
+          <p class="tenue">${t("proyeccionInstr")}</p>
+          <div class="dos">
+            <div><label for="aporte">${t("aporteMensual")}</label><input id="aporte" inputmode="decimal" value="${pr.aporte}" placeholder="${base}" /></div>
+            <div><label for="rend">${t("rendimientoAnual")}</label><input id="rend" inputmode="decimal" value="${pr.rendimiento}" /></div>
+          </div>
+          ${
+            tendencia !== null
+              ? `<p class="ayuda">${esc(t("tuTendencia", { v: dinero(tendencia, base) }))} <button class="enlace" id="usar-tendencia">${t("usarTendencia")}</button></p>`
+              : `<p class="ayuda">${t("sinTendencia")}</p>`
+          }
+          <button class="btn secundario" id="calcular">${t("calcular")}</button>
+          <div class="proyeccion">
+            ${plazos
+              .map((a) => {
+                const v = proyectar(a * 12, neto, pr.aporte, pr.rendimiento);
+                return `<div class="fila"><span>${esc(t("enAnios", { n: a }))}</span><span class="num ${v >= neto ? "sube" : "baja"}">${dinero(v, base)}</span></div>`;
+              })
+              .join("")}
+          </div>
+          <p class="ayuda">${t("avisoProyeccion")}</p>
+        </div>
+      </div>`;
+    $$(".meta-barra > i").forEach((i) => (i.style.width = `${i.dataset.ancho}%`));
+    conectarCandado();
+    $("#nueva-meta").onclick = () => hojaMeta();
+    $$(".meta").forEach((b) => (b.onclick = () => hojaMeta(b.dataset.id)));
+    $("#calcular").onclick = async () => {
+      const ap = leerNumero($("#aporte").value || "0");
+      const re = leerNumero($("#rend").value || "0");
+      if (Number.isNaN(ap) || Number.isNaN(re) || re < -50 || re > 50) return aviso(t("valorInvalido"));
+      pr.aporte = ap;
+      pr.rendimiento = re;
+      await guardarDatos();
+      pintar();
+    };
+    $("#usar-tendencia") &&
+      ($("#usar-tendencia").onclick = async () => {
+        pr.aporte = Math.round(tendencia);
+        pr.rendimiento = 0;
+        await guardarDatos();
+        pintar();
+      });
+  }
+
+  function hojaMeta(id) {
+    const m = id ? datos.metas.find((x) => x.id === id) : null;
+    abrirHoja(`
+      <h2>${m ? t("editarMeta") : t("nuevaMeta")}</h2>
+      <label for="mn">${t("nombre")}</label><input id="mn" maxlength="60" value="${m ? esc(m.nombre) : ""}" placeholder="${t("ejemploMeta")}" />
+      <label for="mm">${t("montoMeta")} (${datos.ajustes.monedaBase})</label><input id="mm" inputmode="decimal" value="${m ? m.monto : ""}" placeholder="0" />
+      <label for="mf">${t("fechaMeta")}</label><input id="mf" type="date" min="${hoy()}" value="${m?.fecha || ""}" />
+      <div class="error" id="err-h"></div>
+      <button class="btn" id="ok">${m ? t("guardar") : t("agregar")}</button>
+      ${m ? `<button class="btn peligro" id="borrar-meta">${t("eliminarMeta")}</button>` : ""}
+      <button class="btn secundario" id="cancelar">${t("cancelar")}</button>`);
+    $("#cancelar").onclick = cerrarHoja;
+    $("#ok").onclick = async () => {
+      const nombre = $("#mn").value.trim();
+      const monto = leerNumero($("#mm").value);
+      if (!nombre) return ($("#err-h").textContent = t("escribeNombre"));
+      if (!(monto > 0)) return ($("#err-h").textContent = t("valorInvalido"));
+      const fecha = $("#mf").value || null;
+      if (m) Object.assign(m, { nombre, monto, fecha });
+      else datos.metas.push({ id: nuevoId(), nombre, monto, fecha });
+      await guardarDatos();
+      cerrarHoja();
+      pintar();
+    };
+    $("#borrar-meta") &&
+      ($("#borrar-meta").onclick = async () => {
+        if (!confirm(t("confirmaEliminarMeta", { n: m.nombre }))) return;
+        datos.metas = datos.metas.filter((x) => x !== m);
+        await guardarDatos();
+        cerrarHoja();
+        pintar();
+      });
+  }
+
+  // ───────────────────────── Notas y documentos por cuenta ─────────────────────────
+  // Cada documento se guarda cifrado con la llave maestra, aparte de los datos principales.
+  const MAX_DOC = 8 * 1024 * 1024;
+  async function guardarDocumento(id, bytes) {
+    const iv = aleatorio(12);
+    const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, llave, bytes);
+    await almacen.guardar(`doc:${id}`, { iv, ct });
+  }
+  async function leerDocumento(id) {
+    const d = await almacen.obtener(`doc:${id}`);
+    if (!d) return null;
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: d.iv }, llave, d.ct);
+  }
+  const tamanoLegible = (b) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1048576).toFixed(1)} MB`);
+
+  function seccionNotasDocs(c) {
+    const docs = c.documentos || [];
+    return `
+      <div class="etiqueta separado">${t("notas")}</div>
+      <textarea id="notas" rows="3" maxlength="2000" placeholder="${t("notasPlaceholder")}">${esc(c.notas || "")}</textarea>
+      <button class="btn secundario" id="guardar-notas">${t("guardarNotas")}</button>
+      <div class="etiqueta separado">${t("documentos")}</div>
+      ${
+        docs.length
+          ? docs
+              .map(
+                (d) => `<div class="historial-fila"><span class="doc-nombre">${esc(d.nombre)}<br/><span class="tenue">${tamanoLegible(d.tamano)} · ${esc(fechaCorta(d.fecha))}</span></span>
+                  <span><button class="mini abrir-doc" data-id="${esc(d.id)}">${t("abrirDoc")}</button><button class="mini borrar-doc" data-id="${esc(d.id)}">${t("borrar")}</button></span></div>`,
+              )
+              .join("")
+          : `<p class="tenue">${t("sinDocumentos")}</p>`
+      }
+      <button class="btn secundario" id="agregar-doc">${t("agregarDoc")}</button>
+      <input type="file" id="archivo-doc" accept="image/*,application/pdf" class="oculto" />`;
+  }
+  function conectarNotasDocs(c, repintar) {
+    $("#guardar-notas").onclick = async () => {
+      c.notas = $("#notas").value.trim();
+      await guardarDatos();
+      aviso(t("guardado"));
+    };
+    $("#agregar-doc").onclick = () => $("#archivo-doc").click();
+    $("#archivo-doc").onchange = async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      if (f.size > MAX_DOC) return aviso(t("docGrande"));
+      const id = nuevoId();
+      await guardarDocumento(id, await f.arrayBuffer());
+      (c.documentos ||= []).push({ id, nombre: f.name.slice(0, 120), tipo: f.type || "application/octet-stream", tamano: f.size, fecha: hoy() });
+      await guardarDatos();
+      aviso(t("docAgregado"));
+      repintar();
+    };
+    $$(".abrir-doc").forEach(
+      (b) =>
+        (b.onclick = async () => {
+          const d = c.documentos.find((x) => x.id === b.dataset.id);
+          const bytes = await leerDocumento(d.id);
+          if (bytes) compartirOBajar(d.nombre, bytes, d.tipo);
+        }),
+    );
+    $$(".borrar-doc").forEach(
+      (b) =>
+        (b.onclick = async () => {
+          const d = c.documentos.find((x) => x.id === b.dataset.id);
+          if (!confirm(t("confirmaBorrarDoc", { n: d.nombre }))) return;
+          await almacen.borrar(`doc:${d.id}`);
+          c.documentos = c.documentos.filter((x) => x !== d);
+          await guardarDatos();
+          repintar();
+        }),
+    );
+  }
+
+  /** Documentos descifrados y en base64, para incluirlos dentro del respaldo cifrado. */
+  async function documentosParaRespaldo() {
+    const salida = {};
+    for (const c of datos.cuentas)
+      for (const d of c.documentos || []) {
+        const bytes = await leerDocumento(d.id);
+        if (bytes) salida[d.id] = b64(bytes);
+      }
+    return salida;
+  }
+  async function restaurarDocumentos(adjuntos) {
+    for (const [id, contenido] of Object.entries(adjuntos || {})) await guardarDocumento(id, desdeB64(contenido));
+  }
+
+  // ───────────────────────── Legal ─────────────────────────
+  function hojaLegal(cual) {
+    abrirHoja(`
+      <h2>${t(cual === "privacidad" ? "privacidad" : "terminos")}</h2>
+      <div class="nota">${t("borradorLegal")}</div>
+      <div class="legal">${t(cual === "privacidad" ? "textoPrivacidad" : "textoTerminos")}</div>
+      <button class="btn secundario" id="cancelar">${t("cerrar")}</button>`);
+    $("#cancelar").onclick = cerrarHoja;
   }
 
   // ── Ajustes
@@ -1649,12 +2128,22 @@
           <div class="etiqueta">${t("monedas")}</div>
           <label for="base">${t("monedaPrincipal")}</label><select id="base">${opcionesMoneda(a.monedaBase)}</select>
           <div class="etiqueta separado">${t("tasasTitulo")}</div>
+          <label class="interruptor"><input type="checkbox" id="tasas-auto" ${a.tasasAuto !== false ? "checked" : ""} /> <span>${t("tasasAuto")}</span></label>
+          <p class="ayuda">${a.tasasActualizadas ? esc(t("tasasActualizadas", { f: new Date(a.tasasActualizadas).toLocaleString(t("locale")) })) + " · " : ""}<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates By Exchange Rate API</a></p>
           ${
             tasas.length
-              ? tasas.map((m) => `<label for="tasa-${m}">${esc(t("tasaLinea", { m }))}</label><input id="tasa-${m}" data-m="${m}" class="tasa" inputmode="decimal" value="${a.tasas[m] ?? ""}" />`).join("")
+              ? tasas.map((m) => `<label for="tasa-${m}">${esc(t("tasaLinea", { m }))}</label><input id="tasa-${m}" data-m="${m}" class="tasa" inputmode="decimal" value="${a.tasas[m] ? Number(a.tasas[m].toFixed(4)) : ""}" ${a.tasasAuto !== false ? "readonly" : ""} />`).join("")
               : `<p class="tenue">${t("sinTasasNecesarias")}</p>`
           }
           <button class="btn secundario" id="guardar-monedas">${t("guardar")}</button>
+          ${a.tasasAuto !== false ? `<button class="btn secundario" id="actualizar-tasas">${t("actualizarTasas")}</button>` : ""}
+        </div>
+        <div class="tarjeta">
+          <div class="etiqueta">${t("recordatorios")}</div>
+          <label for="recordatorio">${t("recordarCada")}</label>
+          <select id="recordatorio">${[["7", t("cadaSemana")], ["14", t("cadaDosSemanas")], ["30", t("cadaMes")], ["0", t("nunca")]].map(([v, l]) => `<option value="${v}" ${String(a.recordatorio ?? 30) === v ? "selected" : ""}>${l}</option>`).join("")}</select>
+          <p class="ayuda">${t("recordatorioAyuda")}</p>
+          <button class="btn secundario" id="calendario">${t("agregarCalendario")}</button>
         </div>
         <div class="tarjeta">
           <div class="etiqueta">${t("respaldo")}</div>
@@ -1673,6 +2162,8 @@
         </div>
         <div class="tarjeta">
           <button class="btn secundario" id="ver-tutorial">${t("verTutorial")}</button>
+          <button class="btn secundario" id="ver-privacidad">${t("privacidad")}</button>
+          <button class="btn secundario" id="ver-terminos">${t("terminos")}</button>
         </div>
         <p class="tenue centrado">${t("pie", { v: VERSION_APP })}</p>
       </div>`;
@@ -1694,6 +2185,25 @@
       pintarNav();
       pintar();
     };
+    $("#tasas-auto").onchange = async (e) => {
+      a.tasasAuto = e.target.checked;
+      await guardarDatos();
+      if (a.tasasAuto) await actualizarTasas(true);
+      pintar();
+    };
+    $("#actualizar-tasas") &&
+      ($("#actualizar-tasas").onclick = async () => {
+        aviso((await actualizarTasas(true)) ? t("tasasListas") : t("tasasError"));
+        pintar();
+      });
+    $("#recordatorio").onchange = async (e) => {
+      a.recordatorio = Number(e.target.value);
+      await guardarDatos();
+      aviso(t("guardado"));
+    };
+    $("#calendario").onclick = recordatorioCalendario;
+    $("#ver-privacidad").onclick = () => hojaLegal("privacidad");
+    $("#ver-terminos").onclick = () => hojaLegal("terminos");
     $("#guardar-monedas").onclick = async () => {
       for (const i of $$(".tasa")) {
         if (!i.value.trim()) continue;
@@ -1743,8 +2253,7 @@
     $("#borrar").onclick = async () => {
       if (!confirm(t("confirmaBorrarTodo"))) return;
       if ((prompt(t("escribeBORRAR")) || "").trim().toUpperCase() !== t("palabraBorrar")) return;
-      await almacen.borrar("boveda2");
-      await almacen.borrar("boveda");
+      await almacen.limpiar();
       llave = datos = reg = null;
       iniciar();
     };
@@ -1802,7 +2311,7 @@
 
   /** Respaldo v2: datos cifrados con la llave maestra + la llave maestra envuelta con la contraseña. */
   async function respaldar() {
-    const copia = { ...datos, ajustes: { ...datos.ajustes, ultimoRespaldo: new Date().toISOString() } };
+    const copia = { ...datos, ajustes: { ...datos.ajustes, ultimoRespaldo: new Date().toISOString() }, _adjuntos: await documentosParaRespaldo() };
     const { iv, ct } = await cifrar(llave, copia);
     const contenido = JSON.stringify({
       app: "patrimonio",
@@ -1859,12 +2368,15 @@
         $("#ok").textContent = t("restaurarBtn");
         return;
       }
+      const adjuntos = restaurados._adjuntos;
+      delete restaurados._adjuntos;
       restaurados = normalizarDatos(restaurados);
       cerrarHoja();
       if (!sinCuenta) {
         // Ya hay cuenta: se reemplazan los datos y quedan protegidos con la cuenta actual.
         restaurados.perfil = datos.perfil;
         datos = restaurados;
+        await restaurarDocumentos(adjuntos);
         await guardarDatos();
         aviso(t("respaldoRestaurado"));
         return entrar();
@@ -1882,6 +2394,7 @@
         };
         llave = mkRespaldo;
         await guardarRegistro();
+        await restaurarDocumentos(adjuntos);
         cambiarIdioma(paisInfo(reg.pais).l);
         aviso(t("respaldoRestaurado"));
         return pintarCrearPin(() => pintarOfrecerBio(entrar));
