@@ -25,7 +25,7 @@
     prestamos: { clase: "pasivo" },
     otras_deudas: { clase: "pasivo" },
   };
-  const MONEDAS = ["USD", "COP"];
+  const MONEDAS = ["USD", "COP", "MXN", "EUR", "ARS", "CLP", "PEN", "DOP", "GTQ", "CRC", "UYU", "HNL", "BOB", "PYG", "NIO", "CAD", "GBP", "AUD"];
 
   // ───────────────────────── Idiomas ─────────────────────────
   // Inglés por defecto. La preferencia no es un dato sensible: se guarda sin cifrar
@@ -48,8 +48,8 @@
       crearInstrCorta: "Create a code of at least 6 digits.", noCoinciden: "The codes don't match. Start over.",
       protegiendo: "Protecting…", abrirInstr: "Enter your code to open.", abrir: "Open",
       tieneLetras: "My code has letters: use keyboard", olvide: "I forgot my code: start over",
-      confirmaOlvido1: "Without the code, saved data can't be opened. Starting over DELETES everything on this phone. Continue?",
-      confirmaOlvido2: "Final confirmation: delete everything and create a new code? If you have a backup you can restore it with its code.",
+      confirmaOlvido1: "Without your password, saved data can't be opened. Starting over DELETES everything on this phone. Continue?",
+      confirmaOlvido2: "Final confirmation: delete everything and start over? If you have a backup, you can restore it with its password.",
       espera: "Wait {s} seconds.", abriendo: "Opening…", incorrecto: "Incorrect code.",
       resumen: "Summary", cuentas: "Accounts", ajustes: "Settings", bloquear: "Lock",
       desde: "since {f}", sinRespaldoN: "More than {n} days without a backup · Back up now",
@@ -73,7 +73,7 @@
       cuentaEliminada: "Account deleted",
       monedas: "Currencies", monedaPrincipal: "Main currency", tasa: "Colombian pesos per 1 US dollar",
       respaldo: "Backup", ultimoRespaldo: "Last backup: {f}", sinRespaldo: "You haven't made a backup yet.",
-      notaRespaldo: "The backup is encrypted with your code. Save it to Google Drive from the Share menu.",
+      notaRespaldo: "The backup is protected with your password. Save it to Google Drive from the Share menu.",
       respaldarAhora: "Back up now", restaurar: "Restore from backup", seguridad: "Security",
       cambiarCodigo: "Change code", exportarCSV: "Export to CSV (not encrypted)",
       borrarTodo: "Delete all data on this phone", idioma: "Language",
@@ -82,16 +82,89 @@
       confirmaBorrarTodo: "This deletes EVERYTHING on this phone. Did you make a backup?",
       escribeBORRAR: "Type DELETE to confirm", palabraBorrar: "DELETE",
       respaldoListo: "Backup ready", noEsRespaldo: "That file is not a Harlynk Worth backup",
-      restaurarTitulo: "Restore backup", restaurarInstr: "Backup from {f}. Enter the code you used when you created it.",
-      codigoRespaldo: "Backup code", reemplaza: "This <strong>replaces</strong> all current data on this phone.",
-      descifrando: "Decrypting…", respaldoRestaurado: "Backup restored", codigoRespaldoIncorrecto: "Incorrect code for this backup.",
+      restaurarTitulo: "Restore backup", restaurarInstr: "Backup from {f}. Enter the password you had when you made it, or your old code if it is from before accounts.",
+      codigoRespaldo: "Backup password (or old code)", reemplaza: "This <strong>replaces</strong> all current data on this phone.",
+      descifrando: "Decrypting…", respaldoRestaurado: "Backup restored", codigoRespaldoIncorrecto: "Incorrect password or code for this backup.",
       restaurarBtn: "Restore", codigoActual: "Current code", codigoNuevo: "New code", repiteNuevo: "Repeat the new code",
       notaRespaldosViejos: "Previous backups will still open with the old code.", cambiar: "Change",
       minimo6Corto: "At least 6 characters.", nuevosNoCoinciden: "The new codes don't match.",
-      actualNoCorrecto: "The current code is not correct.", codigoCambiado: "Code changed",
+      actualNoCorrecto: "The current password is not correct.", codigoCambiado: "Code changed",
       confirmaCSV: "The CSV is NOT encrypted: anyone who opens it will see your numbers. Continue?",
       csvCabecera: ["account", "type", "class", "currency", "date", "value"],
       necesitaHttps: "Open this app from a secure (https) address in Safari.",
+      "bienvenidaTitulo": "Your net worth, private and secure.",
+      "crearCuenta": "Create account",
+      "registroTitulo": "Create your account",
+      "migracionCuenta": "Your data is safe. Now create your account to protect it.",
+      "correo": "Email",
+      "contrasena": "Password",
+      "contrasenaAyuda": "At least 8 characters, with letters and numbers.",
+      "repiteContrasena": "Confirm password",
+      "pais": "Country",
+      "paisVista": "Language: {l} · Currency: {m}",
+      "notaContrasena": "Your password protects your data and your backups. If you forget it, it can't be recovered, so keep it somewhere safe.",
+      "correoInvalido": "Enter a valid email.",
+      "contrasenaDebil": "Use at least 8 characters, with letters and numbers.",
+      "contrasenasNoCoinciden": "The passwords don't match.",
+      "creandoCuenta": "Creating your account…",
+      "pinTitulo": "Create a 4-digit PIN",
+      "pinInstr": "You'll use it to open the app quickly.",
+      "pinRepite": "Enter your PIN again",
+      "pinNoCoincide": "The PINs don't match. Try again.",
+      "bioTitulo": "Unlock with {b}?",
+      "bioInstr": "Open Harlynk Worth with {b} instead of typing your PIN. Your PIN and password keep working.",
+      "activarBio": "Enable {b}",
+      "ahoraNo": "Not now",
+      "bioNoSoportado": "This device can't use {b} securely in this app. Use your PIN.",
+      "bioError": "{b} was not set up. You can try again in Settings.",
+      "bioActivado": "{b} enabled",
+      "bioFallo": "{b} didn't work. Enter your PIN.",
+      "huella": "fingerprint",
+      "biometria": "biometrics",
+      "holaDeNuevo": "Welcome back",
+      "escribePin": "Enter your PIN",
+      "usarBio": "Use {b}",
+      "usarContrasena": "Use my password",
+      "pinIncorrecto": "Incorrect PIN. {n} attempts left.",
+      "pinBloqueado": "Too many incorrect PIN attempts. Sign in with your password to create a new PIN.",
+      "entrarConContrasena": "Sign in with your password",
+      "credencialesIncorrectas": "Incorrect email or password.",
+      "entrar": "Sign in",
+      "olvideContrasena": "I forgot my password: start over",
+      "migracionTitulo": "New: your Harlynk Worth account",
+      "migracionInstr": "Open the app with your current code one last time. Then create your account: your data stays exactly as it is.",
+      "perfil": "Profile",
+      "cambiarPais": "Change the language to {l} and the main currency to {m}?",
+      "tasasTitulo": "Exchange rates",
+      "tasaLinea": "{m} per 1 US dollar",
+      "sinTasasNecesarias": "You use a single currency. Rates show up here when you add an account in another currency.",
+      "faltaTasa": "Missing exchange rate for {m} · Add it in Settings",
+      "tasaParaCuenta": "1 US dollar = how many {m}?",
+      "cambiarContrasena": "Change password",
+      "contrasenaActual": "Current password",
+      "contrasenaNueva": "New password",
+      "contrasenaCambiada": "Password changed",
+      "notaRespaldosContrasena": "Previous backups still open with the old password.",
+      "cambiarPin": "Change PIN",
+      "crearPin": "Create PIN",
+      "pinCambiado": "PIN updated",
+      "desactivarBio": "Turn off {b}",
+      "bioDesactivado": "{b} turned off",
+      "verTutorial": "View tutorial",
+      "saltar": "Skip",
+      "siguiente": "Next",
+      "anterior": "Back",
+      "empezar": "Get started",
+      "tut1Titulo": "Your net worth, in one place",
+      "tut1Texto": "Add what you own (cash, investments, real estate, vehicles, businesses) and what you owe. Harlynk Worth shows your net worth: assets minus debts.",
+      "tut2Titulo": "Add your accounts",
+      "tut2Texto": "In Accounts, tap + and choose the type, currency and current value. Assets show in green and debts in red.",
+      "tut3Titulo": "Update values over time",
+      "tut3Texto": "Tap an account to update its value. Each update builds your history, and you can set past dates too.",
+      "tut4Titulo": "Watch your progress",
+      "tut4Texto": "The Summary chart shows how your net worth grows. Change the period and slide your finger to see any date.",
+      "tut5Titulo": "Private and secure",
+      "tut5Texto": "Everything is encrypted on your phone. Unlock with your PIN or Face ID, and back up to Google Drive from Settings: backups are protected with your password.",
     },
     es: {
       locale: "es-US",
@@ -110,8 +183,8 @@
       crearInstrCorta: "Crea un código de al menos 6 números.", noCoinciden: "Los códigos no coinciden. Empieza de nuevo.",
       protegiendo: "Protegiendo…", abrirInstr: "Escribe tu código para abrir.", abrir: "Abrir",
       tieneLetras: "Mi código tiene letras: usar teclado", olvide: "Olvidé mi código: empezar de cero",
-      confirmaOlvido1: "Sin el código no se pueden abrir los datos guardados. Empezar de cero BORRA todo lo de este teléfono. ¿Continuar?",
-      confirmaOlvido2: "Última confirmación: ¿borrar todo y crear un código nuevo? Si tienes un respaldo podrás restaurarlo con su código.",
+      confirmaOlvido1: "Sin tu contraseña no se pueden abrir los datos guardados. Empezar de cero BORRA todo lo de este teléfono. ¿Continuar?",
+      confirmaOlvido2: "Última confirmación: ¿borrar todo y empezar de cero? Si tienes un respaldo, podrás restaurarlo con su contraseña.",
       espera: "Espera {s} segundos.", abriendo: "Abriendo…", incorrecto: "Código incorrecto.",
       resumen: "Resumen", cuentas: "Cuentas", ajustes: "Ajustes", bloquear: "Bloquear",
       desde: "desde {f}", sinRespaldoN: "Hace más de {n} días sin respaldo · Respaldar ahora",
@@ -135,7 +208,7 @@
       cuentaEliminada: "Cuenta eliminada",
       monedas: "Monedas", monedaPrincipal: "Moneda principal", tasa: "Pesos colombianos por 1 dólar",
       respaldo: "Respaldo", ultimoRespaldo: "Último respaldo: {f}", sinRespaldo: "Aún no has hecho un respaldo.",
-      notaRespaldo: "El respaldo va cifrado con tu código. Guárdalo en Google Drive desde el menú Compartir.",
+      notaRespaldo: "El respaldo queda protegido con tu contraseña. Guárdalo en Google Drive desde el menú Compartir.",
       respaldarAhora: "Respaldar ahora", restaurar: "Restaurar desde respaldo", seguridad: "Seguridad",
       cambiarCodigo: "Cambiar código", exportarCSV: "Exportar a CSV (sin cifrar)",
       borrarTodo: "Borrar todos los datos de este teléfono", idioma: "Idioma",
@@ -144,19 +217,92 @@
       confirmaBorrarTodo: "Esto borra TODO de este teléfono. ¿Hiciste un respaldo?",
       escribeBORRAR: "Escribe BORRAR para confirmar", palabraBorrar: "BORRAR",
       respaldoListo: "Respaldo listo", noEsRespaldo: "Ese archivo no es un respaldo de Harlynk Worth",
-      restaurarTitulo: "Restaurar respaldo", restaurarInstr: "Respaldo del {f}. Escribe el código que usabas cuando lo creaste.",
-      codigoRespaldo: "Código del respaldo", reemplaza: "Esto <strong>reemplaza</strong> todos los datos actuales de este teléfono.",
-      descifrando: "Descifrando…", respaldoRestaurado: "Respaldo restaurado", codigoRespaldoIncorrecto: "Código incorrecto para este respaldo.",
+      restaurarTitulo: "Restaurar respaldo", restaurarInstr: "Respaldo del {f}. Escribe la contraseña que tenías cuando lo hiciste, o tu código anterior si es de antes de las cuentas.",
+      codigoRespaldo: "Contraseña del respaldo (o código anterior)", reemplaza: "Esto <strong>reemplaza</strong> todos los datos actuales de este teléfono.",
+      descifrando: "Descifrando…", respaldoRestaurado: "Respaldo restaurado", codigoRespaldoIncorrecto: "Contraseña o código incorrecto para este respaldo.",
       restaurarBtn: "Restaurar", codigoActual: "Código actual", codigoNuevo: "Nuevo código", repiteNuevo: "Repite el nuevo código",
       notaRespaldosViejos: "Los respaldos anteriores seguirán abriéndose con el código viejo.", cambiar: "Cambiar",
       minimo6Corto: "Mínimo 6 caracteres.", nuevosNoCoinciden: "Los códigos nuevos no coinciden.",
-      actualNoCorrecto: "El código actual no es correcto.", codigoCambiado: "Código cambiado",
+      actualNoCorrecto: "La contraseña actual no es correcta.", codigoCambiado: "Código cambiado",
       confirmaCSV: "El CSV NO va cifrado: cualquiera que lo abra verá tus cifras. ¿Continuar?",
       csvCabecera: ["cuenta", "tipo", "clase", "moneda", "fecha", "valor"],
       necesitaHttps: "Abre esta app desde una dirección segura (https) en Safari.",
+      "bienvenidaTitulo": "Tu patrimonio, privado y seguro.",
+      "crearCuenta": "Crear cuenta",
+      "registroTitulo": "Crea tu cuenta",
+      "migracionCuenta": "Tus datos están a salvo. Ahora crea tu cuenta para protegerlos.",
+      "correo": "Correo electrónico",
+      "contrasena": "Contraseña",
+      "contrasenaAyuda": "Mínimo 8 caracteres, con letras y números.",
+      "repiteContrasena": "Repite la contraseña",
+      "pais": "País",
+      "paisVista": "Idioma: {l} · Moneda: {m}",
+      "notaContrasena": "Tu contraseña protege tus datos y tus respaldos. Si la olvidas no se puede recuperar, así que guárdala en un lugar seguro.",
+      "correoInvalido": "Escribe un correo válido.",
+      "contrasenaDebil": "Usa mínimo 8 caracteres, con letras y números.",
+      "contrasenasNoCoinciden": "Las contraseñas no coinciden.",
+      "creandoCuenta": "Creando tu cuenta…",
+      "pinTitulo": "Crea un PIN de 4 dígitos",
+      "pinInstr": "Lo usarás para abrir la app rápidamente.",
+      "pinRepite": "Escribe tu PIN otra vez",
+      "pinNoCoincide": "Los PIN no coinciden. Inténtalo de nuevo.",
+      "bioTitulo": "¿Desbloquear con {b}?",
+      "bioInstr": "Abre Harlynk Worth con {b} en vez de escribir tu PIN. Tu PIN y tu contraseña siguen funcionando.",
+      "activarBio": "Activar {b}",
+      "ahoraNo": "Ahora no",
+      "bioNoSoportado": "Este dispositivo no puede usar {b} de forma segura en esta app. Usa tu PIN.",
+      "bioError": "{b} no se activó. Puedes intentarlo de nuevo en Ajustes.",
+      "bioActivado": "{b} activado",
+      "bioFallo": "{b} no funcionó. Escribe tu PIN.",
+      "huella": "huella",
+      "biometria": "biometría",
+      "holaDeNuevo": "Hola de nuevo",
+      "escribePin": "Escribe tu PIN",
+      "usarBio": "Usar {b}",
+      "usarContrasena": "Usar mi contraseña",
+      "pinIncorrecto": "PIN incorrecto. Te quedan {n} intentos.",
+      "pinBloqueado": "Demasiados intentos con el PIN. Entra con tu contraseña para crear un PIN nuevo.",
+      "entrarConContrasena": "Entra con tu contraseña",
+      "credencialesIncorrectas": "Correo o contraseña incorrectos.",
+      "entrar": "Entrar",
+      "olvideContrasena": "Olvidé mi contraseña: empezar de cero",
+      "migracionTitulo": "Nuevo: tu cuenta Harlynk Worth",
+      "migracionInstr": "Abre la app con tu código actual por última vez. Luego crea tu cuenta: tus datos se quedan tal como están.",
+      "perfil": "Perfil",
+      "cambiarPais": "¿Cambiar el idioma a {l} y la moneda principal a {m}?",
+      "tasasTitulo": "Tasas de cambio",
+      "tasaLinea": "{m} por 1 dólar",
+      "sinTasasNecesarias": "Usas una sola moneda. Las tasas aparecen aquí cuando agregues una cuenta en otra moneda.",
+      "faltaTasa": "Falta la tasa de cambio de {m} · Agrégala en Ajustes",
+      "tasaParaCuenta": "¿1 dólar equivale a cuántos {m}?",
+      "cambiarContrasena": "Cambiar contraseña",
+      "contrasenaActual": "Contraseña actual",
+      "contrasenaNueva": "Nueva contraseña",
+      "contrasenaCambiada": "Contraseña cambiada",
+      "notaRespaldosContrasena": "Los respaldos anteriores se siguen abriendo con la contraseña anterior.",
+      "cambiarPin": "Cambiar PIN",
+      "crearPin": "Crear PIN",
+      "pinCambiado": "PIN actualizado",
+      "desactivarBio": "Desactivar {b}",
+      "bioDesactivado": "{b} desactivado",
+      "verTutorial": "Ver tutorial",
+      "saltar": "Saltar",
+      "siguiente": "Siguiente",
+      "anterior": "Atrás",
+      "empezar": "Empezar",
+      "tut1Titulo": "Tu patrimonio, en un solo lugar",
+      "tut1Texto": "Agrega lo que tienes (efectivo, inversiones, inmuebles, vehículos, empresas) y lo que debes. Harlynk Worth te muestra tu patrimonio neto: activos menos deudas.",
+      "tut2Titulo": "Agrega tus cuentas",
+      "tut2Texto": "En Cuentas, toca + y elige el tipo, la moneda y el valor actual. Los activos se ven en verde y las deudas en rojo.",
+      "tut3Titulo": "Actualiza los valores con el tiempo",
+      "tut3Texto": "Toca una cuenta para actualizar su valor. Cada actualización construye tu historial, y también puedes poner fechas pasadas.",
+      "tut4Titulo": "Mira tu progreso",
+      "tut4Texto": "La gráfica del Resumen muestra cómo crece tu patrimonio. Cambia el periodo y desliza el dedo para ver cualquier fecha.",
+      "tut5Titulo": "Privado y seguro",
+      "tut5Texto": "Todo está cifrado en tu teléfono. Desbloquea con tu PIN o Face ID, y respalda en Google Drive desde Ajustes: los respaldos quedan protegidos con tu contraseña.",
     },
   };
-  const VERSION_APP = "1.9";
+  const VERSION_APP = "2.0";
   let idioma = (() => {
     try {
       return localStorage.getItem("idioma") === "es" ? "es" : "en";
@@ -189,7 +335,6 @@
 
   // ───────────────────────── Estado ─────────────────────────
   let llave = null; // CryptoKey, solo en memoria
-  let sal = null; // Uint8Array
   let datos = null; // datos descifrados, solo en memoria
   let vista = "resumen";
   let ocultoDesde = 0;
@@ -273,7 +418,13 @@
     },
   };
 
-  // ───────────────────────── Cifrado ─────────────────────────
+  // ───────────────────────── Bóveda (v2) ─────────────────────────
+  // Una llave maestra aleatoria (AES-256-GCM) cifra los datos. Esa llave se guarda
+  // "envuelta" (cifrada) por separado con: la contraseña, el PIN y Face ID/huella (WebAuthn PRF).
+  // Cualquiera de las tres abre la bóveda. Los respaldos llevan solo la envoltura de la contraseña.
+  const MAX_FALLOS_PIN = 5;
+  let reg = null; // registro de la bóveda en memoria
+
   async function derivarLlave(codigo, salBytes) {
     const base = await crypto.subtle.importKey("raw", enc.encode(codigo), "PBKDF2", false, ["deriveKey"]);
     return crypto.subtle.deriveKey(
@@ -293,46 +444,566 @@
     const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: desdeB64(iv) }, k, desdeB64(ct));
     return JSON.parse(dec.decode(pt));
   }
+  const aleatorio = (n) => crypto.getRandomValues(new Uint8Array(n));
+  const nuevaMaestra = () => crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]);
+  async function envolver(kek, mk) {
+    const crudo = await crypto.subtle.exportKey("raw", mk);
+    const iv = aleatorio(12);
+    const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, kek, crudo);
+    return { iv: b64(iv), ct: b64(ct) };
+  }
+  async function desenvolver(kek, env) {
+    const crudo = await crypto.subtle.decrypt({ name: "AES-GCM", iv: desdeB64(env.iv) }, kek, desdeB64(env.ct));
+    return crypto.subtle.importKey("raw", crudo, { name: "AES-GCM" }, true, ["encrypt", "decrypt"]);
+  }
+  async function envolturaSecreto(secreto, mk) {
+    const s = aleatorio(16);
+    return { sal: b64(s), ...(await envolver(await derivarLlave(secreto, s), mk)) };
+  }
+  const abrirEnvoltura = async (secreto, env) => desenvolver(await derivarLlave(secreto, desdeB64(env.sal)), env);
 
   function datosVacios() {
-    return { version: 1, ajustes: { monedaBase: "USD", tasaCOP: 4000, ultimoRespaldo: null }, cuentas: [] };
+    return { version: 2, perfil: {}, ajustes: { monedaBase: "USD", tasas: {}, ultimoRespaldo: null }, cuentas: [] };
+  }
+  /** Lleva datos de versiones anteriores al formato actual sin perder nada. */
+  function normalizarDatos(d) {
+    d.ajustes = d.ajustes || {};
+    d.ajustes.tasas = d.ajustes.tasas || {};
+    if (d.ajustes.tasaCOP && !d.ajustes.tasas.COP) d.ajustes.tasas.COP = d.ajustes.tasaCOP;
+    delete d.ajustes.tasaCOP;
+    d.perfil = d.perfil || {};
+    d.cuentas = d.cuentas || [];
+    d.version = 2;
+    return d;
   }
 
+  const guardarRegistro = () => almacen.guardar("boveda2", reg);
   async function guardarDatos() {
-    const { iv, ct } = await cifrar(llave, datos);
-    await almacen.guardar("boveda", { v: 1, sal: b64(sal), iv, ct });
+    reg.datos = await cifrar(llave, datos);
+    await guardarRegistro();
   }
 
-  async function crearBoveda(codigo) {
-    sal = crypto.getRandomValues(new Uint8Array(16));
-    llave = await derivarLlave(codigo, sal);
-    if (!datos) datos = datosVacios();
-    await guardarDatos();
+  async function crearCuenta({ correo, contrasena, pais }, datosIniciales) {
+    const mk = await nuevaMaestra();
+    datos = normalizarDatos(datosIniciales || datosVacios());
+    datos.perfil = { ...datos.perfil, correo, pais };
+    reg = {
+      v: 2,
+      correo,
+      pais,
+      datos: await cifrar(mk, datos),
+      claves: { contrasena: await envolturaSecreto(contrasena, mk), pin: null, bio: null },
+      pinFallos: 0,
+    };
+    await guardarRegistro();
+    llave = mk;
   }
 
-  async function abrirBoveda(codigo) {
+  async function abrirConLlave(mk) {
+    datos = normalizarDatos(await descifrar(mk, reg.datos.iv, reg.datos.ct));
+    llave = mk;
+  }
+  async function abrirConContrasena(correo, contrasena) {
+    reg = await almacen.obtener("boveda2");
+    if (correo.trim().toLowerCase() !== reg.correo) throw new Error("credenciales");
+    await abrirConLlave(await abrirEnvoltura(contrasena, reg.claves.contrasena));
+    reg.pinFallos = 0;
+    await guardarRegistro();
+  }
+  async function abrirConPin(pin) {
+    reg = await almacen.obtener("boveda2");
+    try {
+      await abrirConLlave(await abrirEnvoltura(pin, reg.claves.pin));
+      reg.pinFallos = 0;
+      await guardarRegistro();
+    } catch {
+      reg.pinFallos = (reg.pinFallos || 0) + 1;
+      if (reg.pinFallos >= MAX_FALLOS_PIN) reg.claves.pin = null; // a partir de aquí, solo con contraseña
+      await guardarRegistro();
+      throw new Error("pin");
+    }
+  }
+  async function ponerPin(pin) {
+    reg.claves.pin = await envolturaSecreto(pin, llave);
+    reg.pinFallos = 0;
+    await guardarRegistro();
+  }
+  async function cambiarContrasena(actual, nueva) {
+    await abrirEnvoltura(actual, reg.claves.contrasena); // falla si la actual no es correcta
+    reg.claves.contrasena = await envolturaSecreto(nueva, llave);
+    await guardarRegistro();
+  }
+
+  // ── Face ID / huella con passkeys (WebAuthn PRF): la cara o el dedo producen la llave.
+  const nombreBio = () =>
+    /iPhone|iPad/.test(navigator.userAgent) ? "Face ID" : /Android/.test(navigator.userAgent) ? t("huella") : t("biometria");
+  async function soportaBio() {
+    try {
+      return !!(window.PublicKeyCredential && (await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()));
+    } catch {
+      return false;
+    }
+  }
+  async function kekDesdePrf(salida) {
+    const base = await crypto.subtle.importKey("raw", salida, "HKDF", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey(
+      { name: "HKDF", hash: "SHA-256", salt: enc.encode("harlynk-worth"), info: enc.encode("llave-biometrica") },
+      base,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["encrypt", "decrypt"],
+    );
+  }
+  async function salidaPrf(credId, salPrf) {
+    const a = await navigator.credentials.get({
+      publicKey: {
+        challenge: aleatorio(32),
+        allowCredentials: [{ type: "public-key", id: credId }],
+        userVerification: "required",
+        timeout: 60000,
+        extensions: { prf: { eval: { first: salPrf } } },
+      },
+    });
+    const r = a.getClientExtensionResults().prf?.results?.first;
+    if (!r) throw new Error("sin-prf");
+    return r;
+  }
+  async function activarBio() {
+    const salPrf = aleatorio(32);
+    const cred = await navigator.credentials.create({
+      publicKey: {
+        rp: { name: "Harlynk Worth" },
+        user: { id: aleatorio(16), name: reg.correo, displayName: reg.correo },
+        challenge: aleatorio(32),
+        pubKeyCredParams: [
+          { type: "public-key", alg: -7 },
+          { type: "public-key", alg: -257 },
+        ],
+        authenticatorSelection: { authenticatorAttachment: "platform", residentKey: "preferred", userVerification: "required" },
+        timeout: 60000,
+        extensions: { prf: { eval: { first: salPrf } } },
+      },
+    });
+    const ext = cred.getClientExtensionResults().prf;
+    if (!ext || (!ext.enabled && !ext.results)) throw new Error("sin-prf");
+    const salida = ext.results?.first || (await salidaPrf(cred.rawId, salPrf));
+    reg.claves.bio = { credId: b64(cred.rawId), salPrf: b64(salPrf), ...(await envolver(await kekDesdePrf(salida), llave)) };
+    await guardarRegistro();
+  }
+  async function abrirConBio() {
+    reg = await almacen.obtener("boveda2");
+    const b = reg.claves.bio;
+    const salida = await salidaPrf(desdeB64(b.credId), desdeB64(b.salPrf));
+    await abrirConLlave(await desenvolver(await kekDesdePrf(salida), b));
+    reg.pinFallos = 0;
+    await guardarRegistro();
+  }
+
+  // ── Bóveda anterior (v1, con código): solo para pasar los datos a la cuenta nueva.
+  async function abrirBovedaV1(codigo) {
     const b = await almacen.obtener("boveda");
-    const s = desdeB64(b.sal);
-    const k = await derivarLlave(codigo, s);
-    datos = await descifrar(k, b.iv, b.ct); // falla si el código es incorrecto
-    sal = s;
-    llave = k;
+    return descifrar(await derivarLlave(codigo, desdeB64(b.sal)), b.iv, b.ct);
   }
 
   function bloquear() {
     llave = null;
     datos = null;
     cerrarHoja();
-    pintarBloqueo();
+    iniciar();
+  }
+
+  // ───────────────────────── Países, idioma y moneda ─────────────────────────
+  const PAISES = [
+    ["US", "en", "USD"], ["CO", "es", "COP"], ["MX", "es", "MXN"], ["ES", "es", "EUR"], ["AR", "es", "ARS"],
+    ["CL", "es", "CLP"], ["PE", "es", "PEN"], ["EC", "es", "USD"], ["PA", "es", "USD"], ["PR", "es", "USD"],
+    ["DO", "es", "DOP"], ["GT", "es", "GTQ"], ["CR", "es", "CRC"], ["UY", "es", "UYU"], ["VE", "es", "USD"],
+    ["SV", "es", "USD"], ["HN", "es", "HNL"], ["BO", "es", "BOB"], ["PY", "es", "PYG"], ["NI", "es", "NIO"],
+    ["CA", "en", "CAD"], ["GB", "en", "GBP"], ["AU", "en", "AUD"],
+  ].map(([c, l, m]) => ({ c, l, m }));
+  const nombrePais = (c) => {
+    try {
+      return new Intl.DisplayNames([idioma], { type: "region" }).of(c);
+    } catch {
+      return c;
+    }
+  };
+  const nombreMoneda = (m) => {
+    try {
+      return new Intl.DisplayNames([idioma], { type: "currency" }).of(m);
+    } catch {
+      return m;
+    }
+  };
+  const paisInfo = (c) => PAISES.find((p) => p.c === c) || PAISES[0];
+  function paisSugerido() {
+    const region = (navigator.language || "").split("-")[1]?.toUpperCase();
+    return PAISES.some((p) => p.c === region) ? region : "US";
+  }
+  const opcionesPais = (sel) =>
+    [...PAISES]
+      .sort((a, b) => nombrePais(a.c).localeCompare(nombrePais(b.c), idioma))
+      .map((p) => `<option value="${p.c}" ${p.c === sel ? "selected" : ""}>${esc(nombrePais(p.c))}</option>`)
+      .join("");
+  const nombreIdioma = (l) => (l === "es" ? "Español" : "English");
+
+  // ───────────────────────── Pantallas de acceso ─────────────────────────
+  const encabezado = () => `
+    <div class="encabezado-marca">
+      <img src="iconos/icono-192.png" alt="" />
+      <h1 class="marca"><span class="marca-a">HARLYNK</span> <span class="marca-b">WORTH</span></h1>
+      <p class="por-harlynk">BY HARLYNK TECHNOLOGIES</p>
+    </div>`;
+  const botonIdioma = () =>
+    `<button class="enlace" id="boton-idioma">${idioma === "en" ? "Español" : "English"}</button>`;
+  function conectarBotonIdioma(repintar) {
+    $("#boton-idioma").onclick = () => {
+      cambiarIdioma(idioma === "en" ? "es" : "en");
+      repintar();
+    };
+  }
+  function pantalla(html) {
+    document.querySelector(".nav")?.remove();
+    $(".flotante")?.remove();
+    $("#app").innerHTML = `<div class="bloqueo">${html}</div>`;
+    window.scrollTo(0, 0);
+  }
+
+  // Teclado numérico propio (iOS a veces no muestra el teclado en apps de pantalla de inicio).
+  const tecladoHTML = () => `
+    <div class="teclado" id="teclado">
+      ${["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => `<button class="tecla" data-d="${d}">${d}</button>`).join("")}
+      <button class="tecla tenue" data-d="borrar" aria-label="${t("borrar")}">⌫</button>
+      <button class="tecla" data-d="0">0</button>
+      <button class="tecla tenue" data-d="limpiar" aria-label="${t("limpiar")}">C</button>
+    </div>`;
+  /** PIN de 4 dígitos con puntos; llama alCompletar(pin) al cuarto dígito. */
+  const pinHTML = () => `<div class="puntos" id="puntos" aria-live="polite">${'<i></i>'.repeat(4)}</div>${tecladoHTML()}`;
+  function conectarPin(alCompletar) {
+    let valor = "";
+    let ocupado = false;
+    const pintarPuntos = () => $$("#puntos i").forEach((p, i) => p.classList.toggle("lleno", i < valor.length));
+    $$(".tecla").forEach(
+      (b) =>
+        (b.onclick = async () => {
+          if (ocupado) return;
+          const d = b.dataset.d;
+          if (d === "borrar") valor = valor.slice(0, -1);
+          else if (d === "limpiar") valor = "";
+          else if (valor.length < 4) valor += d;
+          $("#err") && ($("#err").textContent = "");
+          pintarPuntos();
+          if (valor.length === 4) {
+            ocupado = true;
+            const v = valor;
+            await alCompletar(v);
+            valor = "";
+            ocupado = false;
+            pintarPuntos();
+          }
+        }),
+    );
+  }
+  function sacudir() {
+    const p = $("#puntos");
+    if (!p) return;
+    p.classList.remove("error");
+    void p.offsetWidth;
+    p.classList.add("error");
+  }
+
+  async function iniciar() {
+    if (await almacen.obtener("boveda2")) return pintarAcceso();
+    if (await almacen.obtener("boveda")) return pintarMigracion();
+    pintarBienvenida();
+  }
+
+  // ── Usuario nuevo
+  function pintarBienvenida() {
+    pantalla(`
+      ${encabezado()}
+      <p class="lema centrado">${t("bienvenidaTitulo")}</p>
+      <button class="btn" id="crear-cuenta">${t("crearCuenta")}</button>
+      <button class="btn secundario" id="restaurar">${t("restaurarDesde")}</button>
+      <input type="file" id="archivo" accept="application/json,.json" class="oculto" />
+      <div class="centrado">${botonIdioma()}</div>`);
+    $("#crear-cuenta").onclick = () => pintarRegistro();
+    $("#restaurar").onclick = () => $("#archivo").click();
+    $("#archivo").onchange = (e) => restaurarRespaldo(e.target.files[0], true);
+    conectarBotonIdioma(pintarBienvenida);
+  }
+
+  /** Formulario de cuenta. datosPrevios: datos que ya existen (migración o respaldo antiguo). */
+  function pintarRegistro(datosPrevios, valores = {}) {
+    const pais = valores.pais || paisSugerido();
+    const mostrarPais = () => {
+      const p = paisInfo($("#pais").value);
+      $("#pais-vista").textContent = t("paisVista", { l: nombreIdioma(p.l), m: `${p.m} · ${nombreMoneda(p.m)}` });
+    };
+    pantalla(`
+      ${encabezado()}
+      <h2 class="centrado">${datosPrevios ? t("migracionCuenta") : t("registroTitulo")}</h2>
+      <label for="correo">${t("correo")}</label>
+      <input id="correo" type="email" inputmode="email" autocomplete="username" autocapitalize="off" value="${esc(valores.correo || "")}" />
+      <label for="clave1">${t("contrasena")}</label>
+      <input id="clave1" type="password" autocomplete="new-password" />
+      <p class="ayuda">${t("contrasenaAyuda")}</p>
+      <label for="clave2">${t("repiteContrasena")}</label>
+      <input id="clave2" type="password" autocomplete="new-password" />
+      <label for="pais">${t("pais")}</label>
+      <select id="pais">${opcionesPais(pais)}</select>
+      <p class="ayuda" id="pais-vista"></p>
+      <div class="nota">${t("notaContrasena")}</div>
+      <div class="error" id="err"></div>
+      <button class="btn" id="continuar">${t("continuar")}</button>
+      ${datosPrevios ? "" : `<button class="btn secundario" id="volver">${t("cancelar")}</button>`}`);
+    mostrarPais();
+    $("#pais").onchange = () => {
+      // Cambiar de país cambia el idioma de la app al instante.
+      const p = paisInfo($("#pais").value);
+      if (p.l !== idioma) {
+        cambiarIdioma(p.l);
+        return pintarRegistro(datosPrevios, { correo: $("#correo").value, pais: p.c });
+      }
+      mostrarPais();
+    };
+    $("#volver") && ($("#volver").onclick = pintarBienvenida);
+    $("#continuar").onclick = async () => {
+      const correo = $("#correo").value.trim().toLowerCase();
+      const c1 = $("#clave1").value;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) return ($("#err").textContent = t("correoInvalido"));
+      if (c1.length < 8 || !/[A-Za-z]/.test(c1) || !/\d/.test(c1)) return ($("#err").textContent = t("contrasenaDebil"));
+      if (c1 !== $("#clave2").value) return ($("#err").textContent = t("contrasenasNoCoinciden"));
+      const p = paisInfo($("#pais").value);
+      $("#continuar").disabled = true;
+      $("#continuar").textContent = t("creandoCuenta");
+      const base = datosPrevios ? normalizarDatos(datosPrevios) : datosVacios();
+      if (!datosPrevios) base.ajustes.monedaBase = p.m; // usuario nuevo: moneda de su país
+      cambiarIdioma(p.l);
+      await crearCuenta({ correo, contrasena: c1, pais: p.c }, base);
+      if (datosPrevios) await almacen.borrar("boveda"); // ya migrados y protegidos con la cuenta nueva
+      pedirAlmacenamientoPersistente();
+      pintarCrearPin(() => pintarOfrecerBio(() => pintarTutorial(entrar)));
+    };
+  }
+
+  function pintarCrearPin(despues, cancelable) {
+    let primero = null;
+    pantalla(`
+      ${encabezado()}
+      <h2 class="centrado" id="pin-titulo">${t("pinTitulo")}</h2>
+      <p class="tenue centrado" id="pin-instr">${t("pinInstr")}</p>
+      <div class="error centrado" id="err"></div>
+      ${pinHTML()}
+      ${cancelable ? `<button class="btn secundario" id="cancelar-pin">${t("cancelar")}</button>` : ""}`);
+    $("#cancelar-pin") && ($("#cancelar-pin").onclick = despues);
+    conectarPin(async (pin) => {
+      if (primero === null) {
+        primero = pin;
+        $("#pin-titulo").textContent = t("pinRepite");
+        return;
+      }
+      if (pin !== primero) {
+        primero = null;
+        $("#pin-titulo").textContent = t("pinTitulo");
+        $("#err").textContent = t("pinNoCoincide");
+        return sacudir();
+      }
+      await ponerPin(pin);
+      despues();
+    });
+  }
+
+  async function pintarOfrecerBio(despues) {
+    if (!(await soportaBio())) return despues();
+    const b = nombreBio();
+    pantalla(`
+      ${encabezado()}
+      <div class="icono-bio" aria-hidden="true">${ICONO.bio}</div>
+      <h2 class="centrado">${t("bioTitulo", { b })}</h2>
+      <p class="tenue centrado">${t("bioInstr", { b })}</p>
+      <div class="error centrado" id="err"></div>
+      <button class="btn" id="activar">${t("activarBio", { b })}</button>
+      <button class="btn secundario" id="ahora-no">${t("ahoraNo")}</button>`);
+    $("#ahora-no").onclick = despues;
+    $("#activar").onclick = async () => {
+      try {
+        await activarBio();
+        aviso(t("bioActivado", { b }));
+        despues();
+      } catch (e) {
+        $("#err").textContent = e.message === "sin-prf" ? t("bioNoSoportado", { b }) : t("bioError", { b });
+      }
+    };
+  }
+
+  // ── Usuario que vuelve
+  async function pintarAcceso(forzarContrasena) {
+    reg = await almacen.obtener("boveda2");
+    if (forzarContrasena || !reg.claves.pin) return pintarAccesoContrasena(!reg.claves.pin && !forzarContrasena);
+    const b = nombreBio();
+    pantalla(`
+      ${encabezado()}
+      <p class="tenue centrado">${t("holaDeNuevo")} · ${esc(ocultarCorreo(reg.correo))}</p>
+      <h2 class="centrado">${t("escribePin")}</h2>
+      <div class="error centrado" id="err"></div>
+      ${pinHTML()}
+      ${reg.claves.bio ? `<button class="btn" id="usar-bio">${ICONO.bio}<span>${t("usarBio", { b })}</span></button>` : ""}
+      <button class="enlace centrado-bloque" id="usar-clave">${t("usarContrasena")}</button>`);
+    conectarPin(async (pin) => {
+      try {
+        await abrirConPin(pin);
+        entrar();
+      } catch {
+        sacudir();
+        if (!reg.claves.pin) return pintarAccesoContrasena(true);
+        $("#err").textContent = t("pinIncorrecto", { n: MAX_FALLOS_PIN - reg.pinFallos });
+      }
+    });
+    $("#usar-clave").onclick = () => pintarAccesoContrasena(false);
+    if (reg.claves.bio) {
+      $("#usar-bio").onclick = async () => {
+        try {
+          await abrirConBio();
+          entrar();
+        } catch {
+          $("#err").textContent = t("bioFallo", { b });
+        }
+      };
+    }
+  }
+  function ocultarCorreo(c) {
+    const [u, d] = (c || "").split("@");
+    return u ? `${u.slice(0, 2)}•••@${d}` : "";
+  }
+
+  function pintarAccesoContrasena(pinBloqueado) {
+    pantalla(`
+      ${encabezado()}
+      <h2 class="centrado">${t("entrarConContrasena")}</h2>
+      ${pinBloqueado ? `<div class="nota">${t("pinBloqueado")}</div>` : ""}
+      <label for="correo">${t("correo")}</label>
+      <input id="correo" type="email" inputmode="email" autocomplete="username" autocapitalize="off" value="${esc(reg?.correo || "")}" />
+      <label for="clave">${t("contrasena")}</label>
+      <input id="clave" type="password" autocomplete="current-password" />
+      <div class="error" id="err"></div>
+      <button class="btn" id="entrar">${t("entrar")}</button>
+      ${reg?.claves?.pin ? `<button class="btn secundario" id="volver-pin">${t("escribePin")}</button>` : ""}
+      <button class="enlace peligro-texto centrado-bloque" id="olvide">${t("olvideContrasena")}</button>
+      <div class="centrado">${botonIdioma()}</div>`);
+    conectarBotonIdioma(() => pintarAccesoContrasena(pinBloqueado));
+    $("#volver-pin") && ($("#volver-pin").onclick = () => pintarAcceso());
+    const intentar = async () => {
+      const ahora = Date.now();
+      if (ahora < esperaHasta) return ($("#err").textContent = t("espera", { s: Math.ceil((esperaHasta - ahora) / 1000) }));
+      $("#entrar").disabled = true;
+      $("#entrar").textContent = t("abriendo");
+      try {
+        await abrirConContrasena($("#correo").value, $("#clave").value);
+        intentosFallidos = 0;
+        if (!reg.claves.pin) return pintarCrearPin(entrar, true); // PIN bloqueado: crear uno nuevo
+        entrar();
+      } catch {
+        intentosFallidos++;
+        if (intentosFallidos >= 5) esperaHasta = Date.now() + 30000 * 2 ** (intentosFallidos - 5);
+        $("#err").textContent = t("credencialesIncorrectas");
+        $("#entrar").disabled = false;
+        $("#entrar").textContent = t("entrar");
+        $("#clave").value = "";
+      }
+    };
+    $("#entrar").onclick = intentar;
+    $("#clave").onkeydown = (e) => e.key === "Enter" && intentar();
+    $("#olvide").onclick = async () => {
+      if (!confirm(t("confirmaOlvido1"))) return;
+      if (!confirm(t("confirmaOlvido2"))) return;
+      await almacen.borrar("boveda2");
+      await almacen.borrar("boveda");
+      reg = null;
+      pintarBienvenida();
+    };
+  }
+
+  // ── Migración desde la versión con código de 6 dígitos
+  function pintarMigracion() {
+    pantalla(`
+      ${encabezado()}
+      <h2 class="centrado">${t("migracionTitulo")}</h2>
+      <p class="tenue centrado">${t("migracionInstr")}</p>
+      <input id="cod" type="password" autocomplete="off" readonly aria-label="${t("codigo")}" />
+      <div class="error" id="err"></div>
+      ${tecladoHTML()}
+      <button class="btn" id="abrir">${t("abrir")}</button>
+      <button class="btn secundario" id="cambiar-teclado">${t("tieneLetras")}</button>`);
+    $$(".tecla").forEach(
+      (b) =>
+        (b.onclick = () => {
+          const c = $("#cod");
+          if (b.dataset.d === "borrar") c.value = c.value.slice(0, -1);
+          else if (b.dataset.d === "limpiar") c.value = "";
+          else if (c.value.length < 64) c.value += b.dataset.d;
+          $("#err").textContent = "";
+        }),
+    );
+    $("#cambiar-teclado").onclick = () => {
+      const nuevo = document.createElement("input");
+      Object.assign(nuevo, { id: "cod", type: "password", autocomplete: "current-password" });
+      $("#cod").replaceWith(nuevo);
+      $("#teclado").classList.add("oculto");
+      $("#cambiar-teclado").classList.add("oculto");
+      $("#err").textContent = t("tocaCampo");
+    };
+    $("#abrir").onclick = async () => {
+      $("#abrir").disabled = true;
+      $("#abrir").textContent = t("abriendo");
+      try {
+        const viejos = await abrirBovedaV1($("#cod").value);
+        pintarRegistro(viejos);
+      } catch {
+        $("#err").textContent = t("incorrecto");
+        $("#abrir").disabled = false;
+        $("#abrir").textContent = t("abrir");
+        $("#cod").value = "";
+      }
+    };
+  }
+
+  function pedirAlmacenamientoPersistente() {
+    navigator.storage?.persist?.().catch(() => {});
+  }
+
+  // ───────────────────────── Tutorial ─────────────────────────
+  function pintarTutorial(alTerminar) {
+    const pasos = [1, 2, 3, 4, 5];
+    let i = 0;
+    const pintarPaso = () => {
+      const n = pasos[i];
+      pantalla(`
+        <div class="tutorial">
+          <button class="enlace saltar" id="saltar">${t("saltar")}</button>
+          <div class="tut-icono" aria-hidden="true">${ICONO[`tut${n}`]}</div>
+          <p class="etiqueta centrado">${i + 1} / ${pasos.length}</p>
+          <h2 class="centrado">${t(`tut${n}Titulo`)}</h2>
+          <p class="tut-texto centrado">${t(`tut${n}Texto`)}</p>
+          <div class="tut-puntos">${pasos.map((_, k) => `<i class="${k === i ? "activo" : ""}"></i>`).join("")}</div>
+          <button class="btn" id="siguiente">${i === pasos.length - 1 ? t("empezar") : t("siguiente")}</button>
+          ${i > 0 ? `<button class="btn secundario" id="anterior">${t("anterior")}</button>` : ""}
+        </div>`);
+      $("#saltar").onclick = alTerminar;
+      $("#siguiente").onclick = () => (i === pasos.length - 1 ? alTerminar() : (i++, pintarPaso()));
+      $("#anterior") && ($("#anterior").onclick = () => (i--, pintarPaso()));
+    };
+    pintarPaso();
   }
 
   // ───────────────────────── Cálculos ─────────────────────────
+  /** Tasas guardadas como "unidades de la moneda por 1 dólar". Sin tasa conocida no se convierte (cuenta 0). */
+  const tasaDe = (m) => (m === "USD" ? 1 : datos.ajustes.tasas?.[m]);
   function convertir(valor, de, a) {
     if (de === a) return valor;
-    const tasa = datos.ajustes.tasaCOP || 1;
-    if (de === "USD" && a === "COP") return valor * tasa;
-    if (de === "COP" && a === "USD") return valor / tasa;
-    return valor;
+    const td = tasaDe(de);
+    const ta = tasaDe(a);
+    if (!(td > 0) || !(ta > 0)) return 0;
+    return (valor / td) * ta;
   }
   function valorActual(c) {
     if (!c.valores.length) return 0;
@@ -370,161 +1041,17 @@
 
   // ───────────────────────── Íconos ─────────────────────────
   const ICONO = {
+    bio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 3H5a2 2 0 0 0-2 2v2M17 3h2a2 2 0 0 1 2 2v2M7 21H5a2 2 0 0 1-2-2v-2M17 21h2a2 2 0 0 0 2-2v-2"/><path d="M9 9v1.5M15 9v1.5M12 9v4.5h-1M9.5 16.5c1.5 1 3.5 1 5 0"/></svg>',
+    tut1: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40h32M12 40V22M20 40V14M28 40V18M36 40V8"/></svg>',
+    tut2: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="7" y="11" width="34" height="26" rx="5"/><path d="M7 19h34M24 25v8M20 29h8"/></svg>',
+    tut3: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38V12M10 38h30"/><path d="M14 32l7-8 6 5 11-13"/><circle cx="38" cy="16" r="2.5"/></svg>',
+    tut4: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34c4-12 10-18 16-18s9 4 16-6"/><path d="M28 38h12"/><circle cx="24" cy="16" r="3"/><path d="M24 19v19" stroke-dasharray="2 4"/></svg>',
+    tut5: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l15 6v11c0 10-6.5 17-15 21-8.5-4-15-11-15-21V11z"/><path d="M17 24l5 5 9-10"/></svg>',
     resumen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>',
     cuentas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>',
     ajustes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
     candado: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
   };
-
-  // ───────────────────────── Pantalla de bloqueo ─────────────────────────
-  // Teclado numérico propio: evita un error de iOS que a veces no muestra el teclado
-  // en apps instaladas en la pantalla de inicio.
-  const tecladoHTML = () => `
-    <div class="teclado" id="teclado">
-      ${["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => `<button class="tecla" data-d="${d}">${d}</button>`).join("")}
-      <button class="tecla tenue" data-d="borrar" aria-label="${t("borrar")}">⌫</button>
-      <button class="tecla" data-d="0">0</button>
-      <button class="tecla tenue" data-d="limpiar" aria-label="${t("limpiar")}">C</button>
-    </div>`;
-  function conectarTeclado(campo) {
-    $$(".tecla").forEach(
-      (t) =>
-        (t.onclick = () => {
-          const c = $(campo);
-          if (t.dataset.d === "borrar") c.value = c.value.slice(0, -1);
-          else if (t.dataset.d === "limpiar") c.value = "";
-          else if (c.value.length < 64) c.value += t.dataset.d;
-          $("#err").textContent = "";
-        }),
-    );
-  }
-  // Cambia el campo de solo lectura por uno nuevo que sí acepta el teclado del sistema.
-  function cambiarATecladoSistema(id, autocompletar) {
-    const viejo = $(`#${id}`);
-    const nuevoCampo = document.createElement("input");
-    Object.assign(nuevoCampo, { id, type: "password", autocomplete: autocompletar, value: "" });
-    viejo.replaceWith(nuevoCampo);
-    $("#teclado")?.classList.add("oculto");
-    $("#cambiar-teclado")?.classList.add("oculto");
-    $("#err").textContent = t("tocaCampo");
-  }
-
-  const botonIdioma = () =>
-    `<button class="btn secundario" id="boton-idioma">${idioma === "en" ? "Español" : "English"}</button>`;
-  function conectarBotonIdioma() {
-    $("#boton-idioma").onclick = () => {
-      cambiarIdioma(idioma === "en" ? "es" : "en");
-      pintarBloqueo();
-    };
-  }
-
-  async function pintarBloqueo() {
-    document.querySelector(".nav")?.remove();
-    const existe = await almacen.obtener("boveda");
-    const app = $("#app");
-    if (!existe) {
-      let primero = null;
-      app.innerHTML = `
-        <div class="bloqueo">
-          <div class="encabezado-marca">
-            <img src="iconos/icono-192.png" alt="" />
-            <h1 class="marca"><span class="marca-a">HARLYNK</span> <span class="marca-b">WORTH</span></h1>
-            <p class="por-harlynk">BY HARLYNK TECHNOLOGIES</p>
-          </div>
-          <p class="tenue centrado" id="instruccion">${t("crearInstr")}</p>
-          <input id="c1" type="password" autocomplete="off" readonly aria-label="${t("codigo")}" />
-          <div class="error" id="err"></div>
-          ${tecladoHTML()}
-          <button class="btn" id="crear">${t("continuar")}</button>
-          <button class="btn secundario" id="cambiar-teclado">${t("preferirLetras")}</button>
-          <div class="nota"><strong>${t("importante")}</strong> ${t("avisoOlvido")}</div>
-          <button class="btn secundario" id="restaurar">${t("restaurarDesde")}</button>
-          ${botonIdioma()}
-          <input type="file" id="archivo" accept="application/json,.json" class="oculto" />
-        </div>`;
-      conectarTeclado("#c1");
-      $("#cambiar-teclado").onclick = () => cambiarATecladoSistema("c1", "new-password");
-      $("#crear").onclick = async () => {
-        const valor = $("#c1").value;
-        if (primero === null) {
-          if (valor.length < 6) return ($("#err").textContent = t("minimo6"));
-          primero = valor;
-          $("#c1").value = "";
-          $("#instruccion").textContent = t("repetirInstr");
-          $("#crear").textContent = t("crearEntrar");
-          return;
-        }
-        if (valor !== primero) {
-          primero = null;
-          $("#c1").value = "";
-          $("#instruccion").textContent = t("crearInstrCorta");
-          $("#crear").textContent = t("continuar");
-          return ($("#err").textContent = t("noCoinciden"));
-        }
-        $("#crear").disabled = true;
-        $("#crear").textContent = t("protegiendo");
-        await crearBoveda(valor);
-        pedirAlmacenamientoPersistente();
-        entrar();
-      };
-      $("#restaurar").onclick = () => $("#archivo").click();
-      $("#archivo").onchange = (e) => restaurarRespaldo(e.target.files[0], true);
-      conectarBotonIdioma();
-      return;
-    }
-    app.innerHTML = `
-      <div class="bloqueo">
-        <div class="encabezado-marca">
-          <img src="iconos/icono-192.png" alt="" />
-          <h1 class="marca"><span class="marca-a">HARLYNK</span> <span class="marca-b">WORTH</span></h1>
-          <p class="por-harlynk">BY HARLYNK TECHNOLOGIES</p>
-        </div>
-        <p class="tenue centrado">${t("abrirInstr")}</p>
-        <input id="cod" type="password" autocomplete="off" readonly aria-label="${t("codigo")}" />
-        <div class="error" id="err"></div>
-        ${tecladoHTML()}
-        <button class="btn" id="abrir">${t("abrir")}</button>
-        <button class="btn secundario" id="cambiar-teclado">${t("tieneLetras")}</button>
-        <button class="btn peligro" id="empezar">${t("olvide")}</button>
-        ${botonIdioma()}
-      </div>`;
-    conectarBotonIdioma();
-    conectarTeclado("#cod");
-    $("#cambiar-teclado").onclick = () => cambiarATecladoSistema("cod", "current-password");
-    $("#empezar").onclick = async () => {
-      if (!confirm(t("confirmaOlvido1"))) return;
-      if (!confirm(t("confirmaOlvido2"))) return;
-      await almacen.borrar("boveda");
-      pintarBloqueo();
-    };
-    const intentar = async () => {
-      const ahora = Date.now();
-      if (ahora < esperaHasta) {
-        $("#err").textContent = t("espera", { s: Math.ceil((esperaHasta - ahora) / 1000) });
-        return;
-      }
-      $("#abrir").disabled = true;
-      $("#abrir").textContent = t("abriendo");
-      try {
-        await abrirBoveda($("#cod").value);
-        intentosFallidos = 0;
-        entrar();
-      } catch {
-        intentosFallidos++;
-        if (intentosFallidos >= 5) esperaHasta = Date.now() + 30000 * 2 ** (intentosFallidos - 5);
-        $("#err").textContent = t("incorrecto");
-        $("#abrir").disabled = false;
-        $("#abrir").textContent = t("abrir");
-        $("#cod").value = "";
-      }
-    };
-    $("#abrir").onclick = intentar;
-    $("#cod").onkeydown = (e) => e.key === "Enter" && intentar();
-  }
-
-  function pedirAlmacenamientoPersistente() {
-    navigator.storage?.persist?.().catch(() => {});
-  }
 
   // ───────────────────────── App principal ─────────────────────────
   function entrar() {
@@ -623,6 +1150,7 @@
     $("#app").innerHTML = `
       ${cabeza(t("resumen"))}
       <div class="contenedor">
+        ${avisoTasas()}
         ${sinRespaldo ? `<button class="btn secundario" id="ir-respaldo">${t("sinRespaldoN", { n: DIAS_RECORDAR_RESPALDO })}</button>` : ""}
         ${
           datos.cuentas.length
@@ -656,6 +1184,7 @@
     conectarCandado();
     $("#primera") && ($("#primera").onclick = () => hojaCuenta());
     $("#ir-respaldo") && ($("#ir-respaldo").onclick = respaldar);
+    conectarAvisoTasas();
     if (datos.cuentas.length) {
       $$(".rango").forEach(
         (b) =>
@@ -918,6 +1447,7 @@
     $("#app").innerHTML = `
       ${cabeza(t("cuentas"))}
       <div class="contenedor con-flotante">
+        ${avisoTasas()}
         ${
           datos.cuentas.length
             ? `<div class="tarjeta balance">
@@ -935,6 +1465,7 @@
       </div>`;
     const b = $(".b-activo");
     if (b) b.style.width = `${b.dataset.ancho}%`;
+    conectarAvisoTasas();
     conectarCandado();
     $$(".item").forEach((x) => (x.onclick = () => hojaDetalle(x.dataset.id)));
     const f = document.createElement("button");
@@ -964,7 +1495,8 @@
       .filter(([, x]) => x.clase === "pasivo")
       .map(([k]) => `<option value="${k}" ${k === sel ? "selected" : ""}>${nombreTipo(k)}</option>`)
       .join("")}</optgroup>`;
-  const opcionesMoneda = (sel) => MONEDAS.map((m) => `<option ${m === sel ? "selected" : ""}>${m}</option>`).join("");
+  const opcionesMoneda = (sel) =>
+    MONEDAS.map((m) => `<option value="${m}" ${m === sel ? "selected" : ""}>${m} · ${esc(nombreMoneda(m))}</option>`).join("");
 
   function hojaCuenta(id) {
     const c = id ? datos.cuentas.find((x) => x.id === id) : null;
@@ -973,6 +1505,7 @@
       <label for="n">${t("nombre")}</label><input id="n" maxlength="60" value="${c ? esc(c.nombre) : ""}" placeholder="${t("ejemploNombre")}" />
       <label for="t">${t("tipo")}</label><select id="t">${opcionesTipo(c?.tipo ?? "efectivo")}</select>
       <label for="m">${t("moneda")}</label><select id="m">${opcionesMoneda(c?.moneda ?? datos.ajustes.monedaBase)}</select>
+      <div id="fila-tasa" class="oculto"><label for="tasa-cuenta" id="tasa-etiqueta"></label><input id="tasa-cuenta" inputmode="decimal" placeholder="0" /></div>
       ${
         c
           ? ""
@@ -984,9 +1517,28 @@
       <button class="btn" id="ok">${c ? t("guardar") : t("agregar")}</button>
       <button class="btn secundario" id="cancelar">${t("cancelar")}</button>`);
     $("#cancelar").onclick = cerrarHoja;
+    // Si la moneda de la cuenta no es la principal y falta su tasa, se pide aquí mismo.
+    const tasaNecesaria = () => {
+      const m = $("#m").value;
+      const base = datos.ajustes.monedaBase;
+      return m === base ? null : [m, base].find((x) => x !== "USD" && !(datos.ajustes.tasas[x] > 0)) || null;
+    };
+    const mostrarTasa = () => {
+      const falta = tasaNecesaria();
+      $("#fila-tasa").classList.toggle("oculto", !falta);
+      if (falta) $("#tasa-etiqueta").textContent = t("tasaParaCuenta", { m: falta });
+    };
+    $("#m").onchange = mostrarTasa;
+    mostrarTasa();
     $("#ok").onclick = async () => {
       const nombre = $("#n").value.trim();
       if (!nombre) return ($("#err-h").textContent = t("escribeNombre"));
+      const falta = tasaNecesaria();
+      if (falta) {
+        const tasa = leerNumero($("#tasa-cuenta").value);
+        if (!(tasa > 0)) return ($("#err-h").textContent = t("tasaInvalida"));
+        datos.ajustes.tasas[falta] = tasa;
+      }
       if (c) {
         Object.assign(c, { nombre, tipo: $("#t").value, moneda: $("#m").value });
       } else {
@@ -1062,19 +1614,46 @@
   }
 
   // ── Ajustes
-  function pintarAjustes() {
+  /** Monedas que usa el usuario (principal + cuentas), sin el dólar, que es la referencia. */
+  const monedasEnUso = () =>
+    [...new Set([datos.ajustes.monedaBase, ...datos.cuentas.map((c) => c.moneda)])].filter((m) => m !== "USD");
+  const monedasSinTasa = () => {
+    const usadas = new Set(datos.cuentas.map((c) => c.moneda).concat(datos.ajustes.monedaBase));
+    if (usadas.size < 2) return []; // con una sola moneda no hace falta convertir nada
+    return [...usadas].filter((m) => m !== "USD" && !(datos.ajustes.tasas[m] > 0));
+  };
+  const avisoTasas = () => {
+    const f = monedasSinTasa();
+    return f.length ? `<button class="btn secundario aviso-tasa" id="ir-tasas">${esc(t("faltaTasa", { m: f.join(", ") }))}</button>` : "";
+  };
+  function conectarAvisoTasas() {
+    $("#ir-tasas") && ($("#ir-tasas").onclick = () => ((vista = "ajustes"), pintar()));
+  }
+
+  async function pintarAjustes() {
     const a = datos.ajustes;
+    const b = nombreBio();
+    const bioPosible = await soportaBio();
+    const tasas = monedasEnUso();
     $("#app").innerHTML = `
       ${cabeza(t("ajustes"))}
       <div class="contenedor">
         <div class="tarjeta">
-          <div class="etiqueta">${t("idioma")} · Language</div>
-          <select id="idioma" aria-label="${t("idioma")}"><option value="en" ${idioma === "en" ? "selected" : ""}>English</option><option value="es" ${idioma === "es" ? "selected" : ""}>Español</option></select>
+          <div class="etiqueta">${t("perfil")}</div>
+          <p class="perfil-correo">${esc(reg.correo)}</p>
+          <label for="pais">${t("pais")}</label><select id="pais">${opcionesPais(reg.pais)}</select>
+          <label for="idioma">${t("idioma")} · Language</label>
+          <select id="idioma"><option value="en" ${idioma === "en" ? "selected" : ""}>English</option><option value="es" ${idioma === "es" ? "selected" : ""}>Español</option></select>
         </div>
         <div class="tarjeta">
           <div class="etiqueta">${t("monedas")}</div>
           <label for="base">${t("monedaPrincipal")}</label><select id="base">${opcionesMoneda(a.monedaBase)}</select>
-          <label for="tasa">${t("tasa")}</label><input id="tasa" inputmode="decimal" value="${a.tasaCOP}" />
+          <div class="etiqueta separado">${t("tasasTitulo")}</div>
+          ${
+            tasas.length
+              ? tasas.map((m) => `<label for="tasa-${m}">${esc(t("tasaLinea", { m }))}</label><input id="tasa-${m}" data-m="${m}" class="tasa" inputmode="decimal" value="${a.tasas[m] ?? ""}" />`).join("")
+              : `<p class="tenue">${t("sinTasasNecesarias")}</p>`
+          }
           <button class="btn secundario" id="guardar-monedas">${t("guardar")}</button>
         </div>
         <div class="tarjeta">
@@ -1086,9 +1665,14 @@
         </div>
         <div class="tarjeta">
           <div class="etiqueta">${t("seguridad")}</div>
-          <button class="btn secundario" id="cambiar">${t("cambiarCodigo")}</button>
+          <button class="btn secundario" id="cambiar-pin">${reg.claves.pin ? t("cambiarPin") : t("crearPin")}</button>
+          ${bioPosible ? `<button class="btn secundario" id="bio">${reg.claves.bio ? t("desactivarBio", { b }) : t("activarBio", { b })}</button>` : ""}
+          <button class="btn secundario" id="cambiar-clave">${t("cambiarContrasena")}</button>
           <button class="btn secundario" id="csv">${t("exportarCSV")}</button>
           <button class="btn peligro" id="borrar">${t("borrarTodo")}</button>
+        </div>
+        <div class="tarjeta">
+          <button class="btn secundario" id="ver-tutorial">${t("verTutorial")}</button>
         </div>
         <p class="tenue centrado">${t("pie", { v: VERSION_APP })}</p>
       </div>`;
@@ -1098,25 +1682,99 @@
       pintarNav();
       pintar();
     };
+    $("#pais").onchange = async (e) => {
+      const p = paisInfo(e.target.value);
+      reg.pais = p.c;
+      datos.perfil.pais = p.c;
+      if (confirm(t("cambiarPais", { l: nombreIdioma(p.l), m: p.m }))) {
+        cambiarIdioma(p.l);
+        datos.ajustes.monedaBase = p.m;
+      }
+      await guardarDatos();
+      pintarNav();
+      pintar();
+    };
     $("#guardar-monedas").onclick = async () => {
-      const tasa = leerNumero($("#tasa").value);
-      if (!(tasa > 0)) return aviso(t("tasaInvalida"));
+      for (const i of $$(".tasa")) {
+        if (!i.value.trim()) continue;
+        const v = leerNumero(i.value);
+        if (!(v > 0)) return aviso(t("tasaInvalida"));
+        a.tasas[i.dataset.m] = v;
+      }
       a.monedaBase = $("#base").value;
-      a.tasaCOP = tasa;
       await guardarDatos();
       aviso(t("guardado"));
+      pintar();
     };
     $("#respaldar").onclick = respaldar;
     $("#restaurar").onclick = () => $("#archivo").click();
     $("#archivo").onchange = (e) => restaurarRespaldo(e.target.files[0], false);
-    $("#cambiar").onclick = hojaCambiarCodigo;
+    $("#cambiar-pin").onclick = () =>
+      pintarCrearPin(() => {
+        pintarNav();
+        vista = "ajustes";
+        pintar();
+        aviso(t("pinCambiado"));
+      }, true);
+    $("#bio") &&
+      ($("#bio").onclick = async () => {
+        if (reg.claves.bio) {
+          reg.claves.bio = null;
+          await guardarRegistro();
+          aviso(t("bioDesactivado", { b }));
+          return pintar();
+        }
+        try {
+          await activarBio();
+          aviso(t("bioActivado", { b }));
+        } catch (e) {
+          aviso(e.message === "sin-prf" ? t("bioNoSoportado", { b }) : t("bioError", { b }));
+        }
+        pintar();
+      });
+    $("#cambiar-clave").onclick = hojaCambiarContrasena;
     $("#csv").onclick = exportarCSV;
+    $("#ver-tutorial").onclick = () =>
+      pintarTutorial(() => {
+        pintarNav();
+        vista = "ajustes";
+        pintar();
+      });
     $("#borrar").onclick = async () => {
       if (!confirm(t("confirmaBorrarTodo"))) return;
       if ((prompt(t("escribeBORRAR")) || "").trim().toUpperCase() !== t("palabraBorrar")) return;
+      await almacen.borrar("boveda2");
       await almacen.borrar("boveda");
-      llave = datos = sal = null;
-      pintarBloqueo();
+      llave = datos = reg = null;
+      iniciar();
+    };
+  }
+
+  function hojaCambiarContrasena() {
+    abrirHoja(`
+      <h2>${t("cambiarContrasena")}</h2>
+      <label for="act">${t("contrasenaActual")}</label><input id="act" type="password" autocomplete="current-password" />
+      <label for="n1">${t("contrasenaNueva")}</label><input id="n1" type="password" autocomplete="new-password" />
+      <p class="ayuda">${t("contrasenaAyuda")}</p>
+      <label for="n2">${t("repiteContrasena")}</label><input id="n2" type="password" autocomplete="new-password" />
+      <div class="nota">${t("notaRespaldosContrasena")}</div>
+      <div class="error" id="err-h"></div>
+      <button class="btn" id="ok">${t("cambiar")}</button>
+      <button class="btn secundario" id="cancelar">${t("cancelar")}</button>`);
+    $("#cancelar").onclick = cerrarHoja;
+    $("#ok").onclick = async () => {
+      const n1 = $("#n1").value;
+      if (n1.length < 8 || !/[A-Za-z]/.test(n1) || !/\d/.test(n1)) return ($("#err-h").textContent = t("contrasenaDebil"));
+      if (n1 !== $("#n2").value) return ($("#err-h").textContent = t("contrasenasNoCoinciden"));
+      $("#ok").disabled = true;
+      try {
+        await cambiarContrasena($("#act").value, n1);
+      } catch {
+        $("#ok").disabled = false;
+        return ($("#err-h").textContent = t("actualNoCorrecto"));
+      }
+      cerrarHoja();
+      aviso(t("contrasenaCambiada"));
     };
   }
 
@@ -1142,10 +1800,19 @@
     return true;
   }
 
+  /** Respaldo v2: datos cifrados con la llave maestra + la llave maestra envuelta con la contraseña. */
   async function respaldar() {
     const copia = { ...datos, ajustes: { ...datos.ajustes, ultimoRespaldo: new Date().toISOString() } };
     const { iv, ct } = await cifrar(llave, copia);
-    const contenido = JSON.stringify({ app: "patrimonio", tipo: "respaldo", v: 1, creado: new Date().toISOString(), sal: b64(sal), iv, ct });
+    const contenido = JSON.stringify({
+      app: "patrimonio",
+      tipo: "respaldo",
+      v: 2,
+      creado: new Date().toISOString(),
+      clave: reg.claves.contrasena,
+      iv,
+      ct,
+    });
     const ok = await compartirOBajar(`harlynk-worth-backup-${hoy()}.json`, contenido, "application/json");
     if (ok) {
       datos.ajustes.ultimoRespaldo = copia.ajustes.ultimoRespaldo;
@@ -1155,7 +1822,7 @@
     }
   }
 
-  async function restaurarRespaldo(archivo, sinBoveda) {
+  async function restaurarRespaldo(archivo, sinCuenta) {
     if (!archivo) return;
     let r;
     try {
@@ -1168,7 +1835,7 @@
       <h2>${t("restaurarTitulo")}</h2>
       <p class="tenue">${esc(t("restaurarInstr", { f: new Date(r.creado).toLocaleString(t("locale")) }))}</p>
       <label for="cr">${t("codigoRespaldo")}</label><input id="cr" type="password" />
-      ${sinBoveda ? "" : `<div class="nota">${t("reemplaza")}</div>`}
+      ${sinCuenta ? "" : `<div class="nota">${t("reemplaza")}</div>`}
       <div class="error" id="err-h"></div>
       <button class="btn" id="ok">${t("restaurarBtn")}</button>
       <button class="btn secundario" id="cancelar">${t("cancelar")}</button>`);
@@ -1176,53 +1843,52 @@
     $("#ok").onclick = async () => {
       $("#ok").disabled = true;
       $("#ok").textContent = t("descifrando");
+      const secreto = $("#cr").value;
+      let restaurados;
+      let mkRespaldo = null;
       try {
-        const s = desdeB64(r.sal);
-        const k = await derivarLlave($("#cr").value, s);
-        const restaurados = await descifrar(k, r.iv, r.ct);
-        datos = restaurados;
-        if (sinBoveda || !llave) {
-          sal = s;
-          llave = k;
+        if (r.v === 2) {
+          mkRespaldo = await abrirEnvoltura(secreto, r.clave);
+          restaurados = await descifrar(mkRespaldo, r.iv, r.ct);
+        } else {
+          restaurados = await descifrar(await derivarLlave(secreto, desdeB64(r.sal)), r.iv, r.ct);
         }
-        await guardarDatos(); // queda cifrado con el código actual
-        cerrarHoja();
-        aviso(t("respaldoRestaurado"));
-        entrar();
       } catch {
         $("#err-h").textContent = t("codigoRespaldoIncorrecto");
         $("#ok").disabled = false;
         $("#ok").textContent = t("restaurarBtn");
+        return;
       }
-    };
-  }
-
-  function hojaCambiarCodigo() {
-    abrirHoja(`
-      <h2>${t("cambiarCodigo")}</h2>
-      <label for="act">${t("codigoActual")}</label><input id="act" type="password" autocomplete="current-password" />
-      <label for="n1">${t("codigoNuevo")}</label><input id="n1" type="password" autocomplete="new-password" />
-      <label for="n2">${t("repiteNuevo")}</label><input id="n2" type="password" autocomplete="new-password" />
-      <div class="nota">${t("notaRespaldosViejos")}</div>
-      <div class="error" id="err-h"></div>
-      <button class="btn" id="ok">${t("cambiar")}</button>
-      <button class="btn secundario" id="cancelar">${t("cancelar")}</button>`);
-    $("#cancelar").onclick = cerrarHoja;
-    $("#ok").onclick = async () => {
-      const n1 = $("#n1").value;
-      if (n1.length < 6) return ($("#err-h").textContent = t("minimo6Corto"));
-      if (n1 !== $("#n2").value) return ($("#err-h").textContent = t("nuevosNoCoinciden"));
-      $("#ok").disabled = true;
-      try {
-        const b = await almacen.obtener("boveda");
-        await descifrar(await derivarLlave($("#act").value, desdeB64(b.sal)), b.iv, b.ct);
-      } catch {
-        $("#ok").disabled = false;
-        return ($("#err-h").textContent = t("actualNoCorrecto"));
-      }
-      await crearBoveda(n1);
+      restaurados = normalizarDatos(restaurados);
       cerrarHoja();
-      aviso(t("codigoCambiado"));
+      if (!sinCuenta) {
+        // Ya hay cuenta: se reemplazan los datos y quedan protegidos con la cuenta actual.
+        restaurados.perfil = datos.perfil;
+        datos = restaurados;
+        await guardarDatos();
+        aviso(t("respaldoRestaurado"));
+        return entrar();
+      }
+      if (r.v === 2 && restaurados.perfil?.correo) {
+        // Teléfono nuevo: la cuenta viene en el respaldo y se abre con la misma contraseña.
+        datos = restaurados;
+        reg = {
+          v: 2,
+          correo: datos.perfil.correo,
+          pais: datos.perfil.pais || paisSugerido(),
+          datos: await cifrar(mkRespaldo, datos),
+          claves: { contrasena: r.clave, pin: null, bio: null },
+          pinFallos: 0,
+        };
+        llave = mkRespaldo;
+        await guardarRegistro();
+        cambiarIdioma(paisInfo(reg.pais).l);
+        aviso(t("respaldoRestaurado"));
+        return pintarCrearPin(() => pintarOfrecerBio(entrar));
+      }
+      // Respaldo anterior a las cuentas: se crea la cuenta con estos datos.
+      aviso(t("respaldoRestaurado"));
+      pintarRegistro(restaurados);
     };
   }
 
@@ -1253,7 +1919,7 @@
   if (!window.crypto?.subtle) {
     $("#app").innerHTML = `<div class="bloqueo"><h1 class="marca"><span class="marca-a">HARLYNK</span> <span class="marca-b">WORTH</span></h1><p class="tenue">${t("necesitaHttps")}</p></div>`;
   } else {
-    pintarBloqueo();
+    iniciar();
   }
 
   // Solo para pruebas automáticas

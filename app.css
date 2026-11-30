@@ -228,3 +228,40 @@ body.privado #app { filter: blur(24px); }
 .bloqueo .encabezado-marca img { width: 96px; height: 96px; border-radius: 22px; margin: 0 0 26px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45); }
 .encabezado-marca .marca { font-size: min(29px, 7.2vw); letter-spacing: 3.5px; margin: 0; white-space: nowrap; }
 .por-harlynk { margin: 12px 0 0; font-size: 12px; letter-spacing: 4.5px; color: #8f8bb0; font-weight: 500; }
+
+/* ── Acceso: registro, PIN, Face ID y tutorial ── */
+.bloqueo { justify-content: flex-start; padding-top: calc(40px + env(safe-area-inset-top)); padding-bottom: 40px; }
+.bloqueo h2 { font-size: 22px; margin: 18px 0 6px; letter-spacing: -0.3px; }
+.lema { font-size: 17px; color: var(--tenue); margin: 18px 0 26px; }
+.ayuda { font-size: 13px; color: var(--tenue); margin: 6px 2px 0; }
+.centrado-bloque { display: block; margin: 8px auto 0; }
+.enlace { background: none; border: 0; color: var(--acento); font-size: 15px; font-weight: 600; padding: 12px; cursor: pointer; }
+.peligro-texto { color: var(--rojo); }
+
+.puntos { display: flex; justify-content: center; gap: 18px; margin: 18px 0 10px; }
+.puntos i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #4a5370; transition: background 0.15s, border-color 0.15s, transform 0.15s; }
+.puntos i.lleno { background: var(--verde); border-color: var(--verde); transform: scale(1.08); }
+.puntos.error { animation: sacudir 0.4s; }
+.puntos.error i { border-color: var(--rojo); }
+@keyframes sacudir { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 40% { transform: translateX(10px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
+
+#usar-bio { display: flex; align-items: center; justify-content: center; gap: 10px; }
+#usar-bio svg { width: 22px; height: 22px; }
+.icono-bio { width: 76px; height: 76px; margin: 22px auto 0; color: var(--verde); padding: 16px; border-radius: 22px; background: rgba(52, 211, 153, 0.1); }
+.icono-bio svg { width: 100%; height: 100%; }
+.perfil-correo { font-size: 17px; font-weight: 600; margin: 6px 0 4px; word-break: break-all; }
+.aviso-tasa { border-color: rgba(248, 113, 113, 0.5); color: #fca5a5; }
+
+.tutorial { display: flex; flex-direction: column; min-height: calc(100vh - 80px); justify-content: center; position: relative; }
+.saltar { position: absolute; top: 0; right: -8px; color: var(--tenue); }
+.tut-icono {
+  width: 132px; height: 132px; margin: 0 auto 26px; padding: 30px; border-radius: 36px; color: var(--verde);
+  background: radial-gradient(circle at 30% 20%, rgba(52, 211, 153, 0.22), rgba(107, 92, 200, 0.18) 70%);
+  border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+.tut-icono svg { width: 100%; height: 100%; }
+.tutorial h2 { font-size: 26px; margin: 8px 0 10px; }
+.tut-texto { color: #c3c9d6; font-size: 16px; line-height: 1.55; margin: 0 0 26px; }
+.tut-puntos { display: flex; justify-content: center; gap: 8px; margin-bottom: 18px; }
+.tut-puntos i { width: 8px; height: 8px; border-radius: 99px; background: #3a4258; transition: width 0.25s; }
+.tut-puntos i.activo { width: 24px; background: var(--verde); }
