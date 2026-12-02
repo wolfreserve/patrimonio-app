@@ -3,7 +3,7 @@
   "short_name": "Worth",
   "description": "Harlynk Worth — your net worth, encrypted on your phone.",
   "lang": "es",
-  "start_url": "./",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

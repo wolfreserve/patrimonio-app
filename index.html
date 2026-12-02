@@ -1,28 +1,354 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://open.er-api.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
-    />
-    <meta name="referrer" content="no-referrer" />
-    <meta name="theme-color" content="#11141c" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Worth" />
-    <title>Harlynk Worth</title>
-    <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png" />
-    <link rel="icon" href="iconos/icono-192.png" />
-    <link rel="stylesheet" href="app.css" />
-  </head>
-  <body>
-    <div id="app"></div>
-    <div id="hoja" class="hoja-fondo oculto"><div class="hoja" id="hoja-contenido"></div></div>
-    <div id="aviso" class="aviso oculto"></div>
-    <script src="app.js"></script>
-  </body>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0a0c13" />
+<title>Harlynk Worth — Tu patrimonio neto, privado y seguro</title>
+<meta name="description" content="Harlynk Worth reúne todo lo que tienes y todo lo que debes en un solo número: tu patrimonio neto. Gráfica histórica, metas y 18 monedas, cifrado en tu propio teléfono. Gratis." />
+<link rel="canonical" href="https://worth.harlynk.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://worth.harlynk.com/" />
+<meta property="og:title" content="Harlynk Worth — Todo lo que tienes. Todo lo que debes. Un solo número." />
+<meta property="og:description" content="Tu patrimonio neto en una app privada: gráfica histórica, metas, 18 monedas y cifrado AES-256 en tu propio teléfono. Gratis." />
+<meta property="og:image" content="https://worth.harlynk.com/portada/img/social.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="iconos/icono-192.png" />
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="Worth" />
+<link rel="preload" href="fuentes/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="portada/portada.css" />
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Harlynk Worth">
+      <img src="iconos/icono-192.png" alt="" width="40" height="40" />
+      <span><span class="brand-name"><b>HARLYNK</b> <i>WORTH</i></span><span class="brand-tag">by Harlynk Technologies</span></span>
+    </a>
+    <nav class="links" id="links" aria-label="Secciones">
+      <a href="#calcula"><span class="es">Calculadora</span><span class="en">Calculator</span></a>
+      <a href="#funciones"><span class="es">Funciones</span><span class="en">Features</span></a>
+      <a href="#privacidad"><span class="es">Privacidad</span><span class="en">Privacy</span></a>
+      <a href="#planes"><span class="es">Planes</span><span class="en">Plans</span></a>
+      <a href="#preguntas"><span class="es">Preguntas</span><span class="en">FAQ</span></a>
+      <a class="js-app solo-movil" href="app.html"><span class="es">Iniciar sesión</span><span class="en">Log in</span></a>
+      <a class="js-app solo-movil-cta" href="app.html"><span class="es">Crear cuenta gratis</span><span class="en">Get started free</span></a>
+    </nav>
+    <div class="nav-cta">
+      <button class="idioma" type="button" id="idioma" aria-label="Cambiar idioma / Change language"><span class="es">EN</span><span class="en">ES</span></button>
+      <a class="btn btn-ghost js-app no-movil" href="app.html"><span class="es">Iniciar sesión</span><span class="en">Log in</span></a>
+      <a class="btn btn-verde js-app" href="app.html"><span class="es">Crear cuenta gratis</span><span class="en">Get started free</span></a>
+      <button class="menu" type="button" id="menu" aria-label="Menú" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1. Portada -->
+<section class="hero">
+  <div class="brillo brillo-verde" aria-hidden="true"></div>
+  <div class="brillo brillo-morado" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-texto">
+      <span class="kicker"><i></i><span class="es">Patrimonio neto · privado · cifrado</span><span class="en">Net worth · private · encrypted</span></span>
+      <h1>
+        <span class="es">Todo lo que tienes.<br/>Todo lo que debes.<br/><em>Un solo número.</em></span>
+        <span class="en">Everything you own.<br/>Everything you owe.<br/><em>One number.</em></span>
+      </h1>
+      <p class="lead">
+        <span class="es">Harlynk Worth reúne tus bancos, inversiones, propiedades y deudas para mostrarte <strong>cuánto vales de verdad</strong> y cómo crece mes a mes. Sin conectar tu banco y sin que tus datos salgan de tu teléfono.</span>
+        <span class="en">Harlynk Worth brings your banks, investments, property and debts together to show you <strong>what you're really worth</strong> and how it grows month after month. No bank logins, and your data never leaves your phone.</span>
+      </p>
+      <div class="ctas">
+        <a class="btn btn-verde btn-grande js-app" href="app.html"><span class="es">Crear mi cuenta gratis</span><span class="en">Create my free account</span></a>
+        <a class="btn btn-blanco btn-grande" href="#calcula"><span class="es">Calcular mi patrimonio</span><span class="en">Calculate my net worth</span></a>
+      </div>
+      <p class="nota-hero"><span class="es">Gratis · Sin tarjeta · iPhone, Android y computador</span><span class="en">Free · No card · iPhone, Android and desktop</span></p>
+      <div class="stats">
+        <div><b>AES-256</b><span class="es">cifrado en tu dispositivo</span><span class="en">encryption on your device</span></div>
+        <div><b>18</b><span class="es">monedas con tasa del día</span><span class="en">currencies, daily rates</span></div>
+        <div><b>23</b><span class="es">países con su moneda</span><span class="en">countries, local currency</span></div>
+        <div><b>$0</b><span class="es">para empezar</span><span class="en">to get started</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="telefono telefono-atras">
+        <div class="pantalla"><div class="barra-estado"><span>9:41</span><span class="iconos-estado"><i></i><i></i><i></i></span></div>
+          <img class="es" src="portada/img/es-cuentas.webp" alt="" width="640" height="1073" loading="lazy" />
+          <img class="en" src="portada/img/en-cuentas.webp" alt="" width="640" height="1073" loading="lazy" />
+        </div>
+      </div>
+      <div class="telefono telefono-frente">
+        <div class="pantalla"><div class="barra-estado"><span>9:41</span><span class="iconos-estado"><i></i><i></i><i></i></span></div>
+          <img class="es" src="portada/img/es-resumen.webp" alt="" width="640" height="1073" />
+          <img class="en" src="portada/img/en-resumen.webp" alt="" width="640" height="1073" />
+        </div>
+      </div>
+      <div class="chip chip-1"><span class="punto-v"></span><span><small class="es">Patrimonio neto</small><small class="en">Net worth</small><b>+43.26%</b></span></div>
+      <div class="chip chip-2"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><small class="es">Cifrado en tu teléfono</small><small class="en">Encrypted on your phone</small><b>AES-256</b></span></div>
+      <p class="ejemplo"><span class="es">Datos de ejemplo</span><span class="en">Sample data</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Franja de confianza -->
+<div class="franja">
+  <div class="wrap franja-in">
+    <span><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span class="es">Sin servidores con tus datos</span><span class="en">No servers holding your data</span></span>
+    <span><svg viewBox="0 0 24 24"><path d="M3 10h18M5 10V20M19 10V20M9 10v10M15 10v10M2 20h20M12 3l9 5H3z"/></svg><span class="es">Nunca pedimos la clave de tu banco</span><span class="en">We never ask for your bank password</span></span>
+    <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span class="es">Sin anuncios ni venta de datos</span><span class="en">No ads, no data selling</span></span>
+    <span><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3M17 10V7a5 5 0 0 0-3-4.6M6 14c0 4 2.5 7 6 8M18 14c0 2-1 4-2.5 5.5M9 13c0 4 1.5 6 3 7M15 13c0 2-.5 4-1.5 5.5"/></svg><span class="es">Face ID y huella</span><span class="en">Face ID and fingerprint</span></span>
+  </div>
+</div>
+
+<!-- 3. Calculadora -->
+<section id="calcula">
+  <div class="wrap">
+    <div class="sec-head revelar">
+      <span class="kick"><span class="es">Calculadora gratis</span><span class="en">Free calculator</span></span>
+      <h2><span class="es">¿Cuánto vales hoy? Descúbrelo en 30 segundos.</span><span class="en">What are you worth today? Find out in 30 seconds.</span></h2>
+      <p><span class="es">Escribe valores aproximados. Nada de esto sale de tu navegador ni se guarda.</span><span class="en">Type rough numbers. None of this leaves your browser or gets saved.</span></p>
+    </div>
+    <div class="calc revelar">
+      <div class="calc-entradas">
+        <div class="calc-grupo">
+          <h3><span class="pv"></span><span class="es">Lo que tienes</span><span class="en">What you own</span></h3>
+          <label><span class="es">Efectivo y bancos</span><span class="en">Cash and banks</span><input class="js-num" data-k="efectivo" inputmode="decimal" placeholder="0" value="25,000" /></label>
+          <label><span class="es">Inversiones y retiro</span><span class="en">Investments and retirement</span><input class="js-num" data-k="inversiones" inputmode="decimal" placeholder="0" value="120,000" /></label>
+          <label><span class="es">Casa y otras propiedades</span><span class="en">Home and other property</span><input class="js-num" data-k="propiedades" inputmode="decimal" placeholder="0" value="350,000" /></label>
+          <label><span class="es">Carros y otros activos</span><span class="en">Cars and other assets</span><input class="js-num" data-k="otros" inputmode="decimal" placeholder="0" value="30,000" /></label>
+        </div>
+        <div class="calc-grupo">
+          <h3><span class="pr"></span><span class="es">Lo que debes</span><span class="en">What you owe</span></h3>
+          <label><span class="es">Hipoteca</span><span class="en">Mortgage</span><input class="js-num" data-k="hipoteca" inputmode="decimal" placeholder="0" value="260,000" /></label>
+          <label><span class="es">Préstamos y tarjetas</span><span class="en">Loans and credit cards</span><input class="js-num" data-k="prestamos" inputmode="decimal" placeholder="0" value="22,000" /></label>
+          <h3 class="h3-sep"><span class="pm"></span><span class="es">Tu futuro</span><span class="en">Your future</span></h3>
+          <label><span class="es">Ahorro e inversión cada mes</span><span class="en">Saved and invested each month</span><input class="js-num" data-k="mensual" inputmode="decimal" placeholder="0" value="1,500" /></label>
+          <label class="rango-lbl"><span><span class="es">Rentabilidad anual</span><span class="en">Annual return</span> <b id="r-val">6%</b></span><input type="range" id="r" min="0" max="12" step="0.5" value="6" /></label>
+        </div>
+      </div>
+      <div class="calc-resultado">
+        <div class="moneda-fila">
+          <span class="etq"><span class="es">Tu patrimonio neto</span><span class="en">Your net worth</span></span>
+          <select id="moneda" aria-label="Moneda / Currency">
+            <option value="USD">USD $</option><option value="EUR">EUR €</option><option value="COP">COP $</option><option value="MXN">MXN $</option><option value="GBP">GBP £</option><option value="CAD">CAD $</option>
+          </select>
+        </div>
+        <div class="neto" id="neto">$243,000</div>
+        <div class="barra-ad"><i class="b-a" id="b-a"></i><i class="b-d" id="b-d"></i></div>
+        <div class="ad-fila"><span><span class="pv"></span><span class="es">Activos</span><span class="en">Assets</span> <b id="activos">—</b></span><span><span class="pr"></span><span class="es">Deudas</span><span class="en">Debts</span> <b id="deudas">—</b></span></div>
+        <div class="proy">
+          <div class="proy-cab"><span class="etq"><span class="es">En 10 años podrías tener</span><span class="en">In 10 years you could have</span></span><b id="p10">—</b></div>
+          <svg class="proy-svg" id="proy-svg" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399" stop-opacity=".35"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></linearGradient></defs>
+            <path id="proy-area" fill="url(#gv)" d=""/><path id="proy-linea" class="proy-linea" d=""/>
+          </svg>
+          <div class="proy-ejes"><span class="es">Hoy</span><span class="en">Today</span><span>+5</span><span>+10</span></div>
+          <p class="millon" id="millon"></p>
+        </div>
+        <a class="btn btn-verde btn-ancho js-app" href="app.html"><span class="es">Guardar y seguirlo cada mes →</span><span class="en">Save it and track it monthly →</span></a>
+        <p class="calc-nota"><span class="es">Proyección ilustrativa con interés compuesto mensual; no incluye impuestos ni inflación. No es asesoría financiera.</span><span class="en">Illustrative projection with monthly compounding; excludes taxes and inflation. Not financial advice.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Funciones -->
+<section class="alt" id="funciones">
+  <div class="wrap">
+    <div class="sec-head revelar">
+      <span class="kick"><span class="es">Funciones</span><span class="en">Features</span></span>
+      <h2><span class="es">Tu dinero completo, en una sola pantalla.</span><span class="en">All your money, on one screen.</span></h2>
+    </div>
+
+    <div class="muestra revelar">
+      <div class="muestra-txt">
+        <span class="num-paso">01</span>
+        <h3><span class="es">Una gráfica que te cuenta tu historia</span><span class="en">A chart that tells your story</span></h3>
+        <p><span class="es">Mira cómo sube y baja tu patrimonio neto en 1 mes, 3 meses, en lo que va del año o desde el principio. Desliza el dedo para ver cualquier fecha, con el cambio en dólares y en porcentaje.</span><span class="en">Watch your net worth rise and fall over 1 month, 3 months, year to date or all time. Slide your finger to see any date, with the change in dollars and percent.</span></p>
+      </div>
+      <div class="telefono telefono-solo"><div class="pantalla"><div class="barra-estado"><span>9:41</span><span class="iconos-estado"><i></i><i></i><i></i></span></div>
+        <img class="es" src="portada/img/es-resumen.webp" alt="Pantalla Resumen con la gráfica del patrimonio neto" width="640" height="1073" loading="lazy" />
+        <img class="en" src="portada/img/en-resumen.webp" alt="Summary screen with the net worth chart" width="640" height="1073" loading="lazy" /></div></div>
+    </div>
+
+    <div class="muestra muestra-inv revelar">
+      <div class="muestra-txt">
+        <span class="num-paso">02</span>
+        <h3><span class="es">Activos en verde. Deudas en rojo.</span><span class="en">Assets in green. Debts in red.</span></h3>
+        <p><span class="es">Bancos, inversiones, retiro, cripto, propiedades, carros, empresas, tarjetas, hipotecas y préstamos, cada uno en su moneda. Ves de un vistazo cuánto pesa cada parte.</span><span class="en">Banks, investments, retirement, crypto, property, cars, businesses, cards, mortgages and loans, each in its own currency. See at a glance how much each part weighs.</span></p>
+      </div>
+      <div class="telefono telefono-solo"><div class="pantalla"><div class="barra-estado"><span>9:41</span><span class="iconos-estado"><i></i><i></i><i></i></span></div>
+        <img class="es" src="portada/img/es-cuentas.webp" alt="Pantalla Cuentas con activos y deudas" width="640" height="1073" loading="lazy" />
+        <img class="en" src="portada/img/en-cuentas.webp" alt="Accounts screen with assets and debts" width="640" height="1073" loading="lazy" /></div></div>
+    </div>
+
+    <div class="muestra revelar">
+      <div class="muestra-txt">
+        <span class="num-paso">03</span>
+        <h3><span class="es">Metas que te dicen cuándo llegas</span><span class="en">Goals that tell you when you'll arrive</span></h3>
+        <p><span class="es">Ponte una meta, como tu primer millón o tu fondo de emergencia. Worth calcula tu avance y estima la fecha en que la alcanzas según tu ritmo real.</span><span class="en">Set a goal, like your first million or an emergency fund. Worth tracks your progress and estimates the date you'll reach it at your real pace.</span></p>
+      </div>
+      <div class="telefono telefono-solo"><div class="pantalla"><div class="barra-estado"><span>9:41</span><span class="iconos-estado"><i></i><i></i><i></i></span></div>
+        <img class="es" src="portada/img/es-metas.webp" alt="Pantalla Metas con el avance de cada meta" width="640" height="1073" loading="lazy" />
+        <img class="en" src="portada/img/en-metas.webp" alt="Goals screen with progress for each goal" width="640" height="1073" loading="lazy" /></div></div>
+    </div>
+
+    <div class="rejilla revelar">
+      <div class="tarj"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><h4><span class="es">18 monedas</span><span class="en">18 currencies</span></h4><p><span class="es">Dólares, pesos, euros y más, con la tasa del día automática.</span><span class="en">Dollars, pesos, euros and more, with automatic daily rates.</span></p></div>
+      <div class="tarj"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><h4><span class="es">Notas y documentos</span><span class="en">Notes and documents</span></h4><p><span class="es">Guarda escrituras, estados de cuenta o pólizas junto a cada cuenta, cifrados.</span><span class="en">Keep deeds, statements or policies next to each account, encrypted.</span></p></div>
+      <div class="tarj"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><path d="M3 3l18 18"/></svg><h4><span class="es">Ocultar montos</span><span class="en">Hide amounts</span></h4><p><span class="es">Un toque y tus cifras se vuelven $•••• para abrir la app en público.</span><span class="en">One tap turns your figures into $•••• so you can open it in public.</span></p></div>
+      <div class="tarj"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg><h4><span class="es">Recordatorios</span><span class="en">Reminders</span></h4><p><span class="es">Un aviso en tu calendario para actualizar tus valores cada mes.</span><span class="en">A calendar reminder to update your values each month.</span></p></div>
+      <div class="tarj"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-.6-10A6 6 0 0 1 18 9a4 4 0 0 1-1 9z"/><path d="M12 12v6M9.5 14.5L12 12l2.5 2.5"/></svg><h4><span class="es">Respaldos cifrados</span><span class="en">Encrypted backups</span></h4><p><span class="es">Guarda tu respaldo en Google Drive o iCloud. Solo se abre con tu contraseña.</span><span class="en">Save your backup to Google Drive or iCloud. Only your password opens it.</span></p></div>
+      <div class="tarj"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M10 4v16"/></svg><h4><span class="es">Exportar a Excel</span><span class="en">Export to Excel</span></h4><p><span class="es">Descarga todo tu historial en CSV cuando quieras. Tus datos son tuyos.</span><span class="en">Download your full history as CSV anytime. Your data is yours.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Privacidad -->
+<section id="privacidad">
+  <div class="wrap">
+    <div class="sec-head revelar">
+      <span class="kick"><span class="es">Privacidad primero</span><span class="en">Privacy first</span></span>
+      <h2><span class="es">Tu patrimonio es asunto tuyo. Solo tuyo.</span><span class="en">Your net worth is your business. Only yours.</span></h2>
+      <p><span class="es">Worth no tiene servidores con tus datos. Todo se cifra y se guarda en tu propio teléfono o computador.</span><span class="en">Worth has no servers holding your data. Everything is encrypted and stored on your own phone or computer.</span></p>
+    </div>
+    <div class="priv revelar">
+      <div class="tabla-comp" role="table" aria-label="Comparación">
+        <div class="tc-fila tc-cab" role="row"><span role="columnheader"></span><span role="columnheader"><span class="es">Apps típicas</span><span class="en">Typical apps</span></span><span role="columnheader" class="tc-worth">Harlynk Worth</span></div>
+        <div class="tc-fila" role="row"><span role="cell"><span class="es">Dónde viven tus datos</span><span class="en">Where your data lives</span></span><span role="cell" class="tc-no"><span class="es">En los servidores de la empresa</span><span class="en">On the company's servers</span></span><span role="cell" class="tc-si"><span class="es">En tu dispositivo, cifrados</span><span class="en">On your device, encrypted</span></span></div>
+        <div class="tc-fila" role="row"><span role="cell"><span class="es">Clave de tu banco</span><span class="en">Your bank password</span></span><span role="cell" class="tc-no"><span class="es">Muchas la piden para conectarse</span><span class="en">Many ask for it to connect</span></span><span role="cell" class="tc-si"><span class="es">Nunca la pedimos</span><span class="en">We never ask</span></span></div>
+        <div class="tc-fila" role="row"><span role="cell"><span class="es">Quién puede leerlos</span><span class="en">Who can read it</span></span><span role="cell" class="tc-no"><span class="es">La empresa y sus proveedores</span><span class="en">The company and its vendors</span></span><span role="cell" class="tc-si"><span class="es">Solo tú</span><span class="en">Only you</span></span></div>
+        <div class="tc-fila" role="row"><span role="cell"><span class="es">Anuncios</span><span class="en">Ads</span></span><span role="cell" class="tc-no"><span class="es">A veces</span><span class="en">Sometimes</span></span><span role="cell" class="tc-si"><span class="es">Ninguno</span><span class="en">None</span></span></div>
+      </div>
+      <ul class="seg-lista">
+        <li><b>AES-256-GCM</b><span class="es">El mismo estándar de cifrado que usan bancos y gobiernos.</span><span class="en">The same encryption standard banks and governments use.</span></li>
+        <li><b>PBKDF2 · 600,000</b><span class="es">Tu contraseña se refuerza 600 mil veces para frenar ataques.</span><span class="en">Your password is stretched 600,000 times to stop attacks.</span></li>
+        <li><b>Face ID / <span class="es">huella</span><span class="en">fingerprint</span></b><span class="es">Abres con tu cara o tu dedo, con llaves de acceso del sistema.</span><span class="en">Open with your face or finger, using system passkeys.</span></li>
+        <li><b><span class="es">Bloqueo automático</span><span class="en">Auto-lock</span></b><span class="es">Tras 5 intentos fallidos del PIN, pide tu contraseña.</span><span class="en">After 5 wrong PIN attempts, it asks for your password.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Cómo funciona -->
+<section class="alt" id="como">
+  <div class="wrap">
+    <div class="sec-head revelar">
+      <span class="kick"><span class="es">Cómo funciona</span><span class="en">How it works</span></span>
+      <h2><span class="es">Tres pasos. Cero hojas de cálculo.</span><span class="en">Three steps. Zero spreadsheets.</span></h2>
+    </div>
+    <ol class="pasos revelar">
+      <li><span class="paso-n">1</span><h3><span class="es">Crea tu cuenta privada</span><span class="en">Create your private account</span></h3><p><span class="es">Correo, contraseña y tu país. Worth pone tu idioma y tu moneda, y te pide un PIN de 4 dígitos o tu cara.</span><span class="en">Email, password and your country. Worth sets your language and currency and asks for a 4-digit PIN or your face.</span></p></li>
+      <li><span class="paso-n">2</span><h3><span class="es">Agrega tus cuentas</span><span class="en">Add your accounts</span></h3><p><span class="es">Escribe el saldo de cada banco, inversión, propiedad y deuda. Puedes poner fechas pasadas para ver tu historia desde ya.</span><span class="en">Enter the balance of each bank, investment, property and debt. Add past dates to see your history right away.</span></p></li>
+      <li><span class="paso-n">3</span><h3><span class="es">Mira crecer tu patrimonio</span><span class="en">Watch your net worth grow</span></h3><p><span class="es">Actualiza una vez al mes, en dos minutos. La gráfica, las metas y la proyección hacen el resto.</span><span class="en">Update once a month in two minutes. The chart, goals and projection do the rest.</span></p></li>
+    </ol>
+    <div class="instalar revelar">
+      <img src="iconos/icono-192.png" alt="" width="56" height="56" loading="lazy" />
+      <p><span class="es"><b>Instálala como app.</b> En el iPhone, abre worth.harlynk.com en Safari, toca Compartir y luego "Agregar a pantalla de inicio". En Android, Chrome te ofrece "Instalar app".</span><span class="en"><b>Install it as an app.</b> On iPhone, open worth.harlynk.com in Safari, tap Share, then "Add to Home Screen". On Android, Chrome offers "Install app".</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Planes -->
+<section id="planes">
+  <div class="wrap">
+    <div class="sec-head revelar">
+      <span class="kick"><span class="es">Planes</span><span class="en">Plans</span></span>
+      <h2><span class="es">Empieza gratis. Hoy, todo está incluido.</span><span class="en">Start free. Today, everything is included.</span></h2>
+    </div>
+    <div class="planes revelar">
+      <div class="plan">
+        <h3>Harlynk Worth</h3>
+        <p class="precio">$0 <small><span class="es">para siempre</span><span class="en">forever</span></small></p>
+        <ul>
+          <li><span class="es">Cuentas ilimitadas en 18 monedas</span><span class="en">Unlimited accounts in 18 currencies</span></li>
+          <li><span class="es">Gráfica histórica y distribución</span><span class="en">History chart and allocation</span></li>
+          <li><span class="es">Metas y proyección</span><span class="en">Goals and projection</span></li>
+          <li><span class="es">Notas y documentos cifrados</span><span class="en">Encrypted notes and documents</span></li>
+          <li><span class="es">Face ID, huella y PIN</span><span class="en">Face ID, fingerprint and PIN</span></li>
+          <li><span class="es">Respaldos y exportación CSV</span><span class="en">Backups and CSV export</span></li>
+        </ul>
+        <a class="btn btn-verde btn-ancho js-app" href="app.html"><span class="es">Crear cuenta gratis</span><span class="en">Get started free</span></a>
+      </div>
+      <div class="plan plan-plus">
+        <span class="pronto"><span class="es">Muy pronto</span><span class="en">Coming soon</span></span>
+        <h3>Harlynk Worth <i>Plus</i></h3>
+        <p class="precio"><span class="es">Precio de lanzamiento</span><span class="en">Launch pricing</span></p>
+        <ul>
+          <li><span class="es">Conexión automática con tus bancos e inversiones</span><span class="en">Automatic sync with your banks and investments</span></li>
+          <li><span class="es">Comparte tu patrimonio con hasta 5 personas</span><span class="en">Share your net worth with up to 5 people</span></li>
+          <li><span class="es">Tu cuenta en todos tus dispositivos</span><span class="en">Your account on all your devices</span></li>
+          <li><span class="es">Avisos y reportes mensuales</span><span class="en">Alerts and monthly reports</span></li>
+        </ul>
+        <a class="btn btn-morado btn-ancho js-app" href="app.html"><span class="es">Empieza gratis hoy</span><span class="en">Start free today</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Preguntas -->
+<section class="alt" id="preguntas">
+  <div class="wrap">
+    <div class="sec-head revelar"><span class="kick"><span class="es">Preguntas frecuentes</span><span class="en">FAQ</span></span><h2><span class="es">Lo que más nos preguntan</span><span class="en">What people ask most</span></h2></div>
+    <div class="faq revelar">
+      <details><summary><span class="es">¿Es gratis?</span><span class="en">Is it free?</span></summary><p><span class="es">Sí. Hoy todas las funciones son gratis. Más adelante llegará Worth Plus, con conexión automática a tus bancos y cuentas compartidas, y el plan gratis seguirá existiendo.</span><span class="en">Yes. Every feature is free today. Worth Plus will add automatic bank sync and shared accounts later, and the free plan will stay.</span></p></details>
+      <details><summary><span class="es">¿Dónde se guardan mis datos?</span><span class="en">Where is my data stored?</span></summary><p><span class="es">Solo en tu dispositivo, cifrados con AES-256. Harlynk no tiene una copia y no puede verlos. Tú decides si guardas un respaldo cifrado en tu Google Drive o iCloud.</span><span class="en">Only on your device, encrypted with AES-256. Harlynk has no copy and can't see it. You decide whether to keep an encrypted backup in your Google Drive or iCloud.</span></p></details>
+      <details><summary><span class="es">¿Y si pierdo o cambio mi teléfono?</span><span class="en">What if I lose or change my phone?</span></summary><p><span class="es">Instalas Worth en el nuevo, eliges "Restaurar un respaldo" y entras con tu contraseña. Por eso la app te recuerda hacer respaldos. Si olvidas tu contraseña, nadie puede abrir tus datos, ni siquiera nosotros.</span><span class="en">Install Worth on the new one, choose "Restore from a backup" and sign in with your password. That's why the app reminds you to back up. If you forget your password, nobody can open your data, not even us.</span></p></details>
+      <details><summary><span class="es">¿Se conecta con mi banco?</span><span class="en">Does it connect to my bank?</span></summary><p><span class="es">Todavía no: hoy escribes tus saldos, y así nunca compartes tus claves. La conexión automática llegará con Worth Plus, usando un proveedor reconocido y siempre de forma opcional.</span><span class="en">Not yet: today you type your balances, so you never share your logins. Automatic sync is coming with Worth Plus through a well-known provider, always optional.</span></p></details>
+      <details><summary><span class="es">¿Funciona en el computador?</span><span class="en">Does it work on a computer?</span></summary><p><span class="es">Sí. Worth funciona en iPhone, Android y en el navegador de tu computador. Como tus datos viven en cada dispositivo, usa un respaldo para pasarlos de uno a otro.</span><span class="en">Yes. Worth runs on iPhone, Android and your computer's browser. Since your data lives on each device, use a backup to move it between them.</span></p></details>
+      <details><summary><span class="es">¿Es asesoría financiera?</span><span class="en">Is this financial advice?</span></summary><p><span class="es">No. Worth es una herramienta para organizar y seguir tu patrimonio. Las proyecciones son estimaciones; para decisiones importantes consulta a un asesor.</span><span class="en">No. Worth is a tool to organize and track your net worth. Projections are estimates; for big decisions, talk to an advisor.</span></p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Cierre -->
+<section class="cierre-sec">
+  <div class="wrap">
+    <div class="cierre revelar">
+      <img src="iconos/icono-192.png" alt="" width="72" height="72" loading="lazy" />
+      <h2><span class="es">Lo que no se mide, no crece.</span><span class="en">What gets measured, grows.</span></h2>
+      <p><span class="es">Crea tu cuenta en un minuto y mira tu patrimonio neto completo por primera vez.</span><span class="en">Create your account in a minute and see your full net worth for the first time.</span></p>
+      <div class="ctas ctas-centro">
+        <a class="btn btn-verde btn-grande js-app" href="app.html"><span class="es">Crear cuenta gratis</span><span class="en">Get started free</span></a>
+        <a class="btn btn-blanco btn-grande js-app" href="app.html"><span class="es">Iniciar sesión</span><span class="en">Log in</span></a>
+      </div>
+      <p class="lema">Harlynk · The future belongs to everyone</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pie-cols">
+      <a class="brand" href="#top" aria-label="Harlynk Worth">
+        <img src="iconos/icono-192.png" alt="" width="40" height="40" loading="lazy" />
+        <span><span class="brand-name"><b>HARLYNK</b> <i>WORTH</i></span><span class="brand-tag">by Harlynk Technologies</span></span>
+      </a>
+      <nav aria-label="Pie de página">
+        <a href="#funciones"><span class="es">Funciones</span><span class="en">Features</span></a>
+        <a href="#privacidad"><span class="es">Privacidad</span><span class="en">Privacy</span></a>
+        <a href="#planes"><span class="es">Planes</span><span class="en">Plans</span></a>
+        <a href="#preguntas"><span class="es">Preguntas</span><span class="en">FAQ</span></a>
+        <a href="https://prime.harlynk.com">Harlynk Prime</a>
+        <a href="https://harlynk.com">harlynk.com</a>
+        <a class="js-app" href="app.html"><span class="es">Iniciar sesión</span><span class="en">Log in</span></a>
+      </nav>
+    </div>
+    <p class="disc"><span class="es">Harlynk Worth es una herramienta de organización financiera personal. Las cifras, metas y proyecciones son estimaciones basadas en los datos que tú escribes y no constituyen asesoría financiera, fiscal, legal ni de inversión. Tasas de cambio de ExchangeRate-API. Harlynk Worth es un producto de Harlynk Technologies.</span><span class="en">Harlynk Worth is a personal finance organization tool. Figures, goals and projections are estimates based on the data you enter and are not financial, tax, legal or investment advice. Exchange rates by ExchangeRate-API. Harlynk Worth is a product of Harlynk Technologies.</span></p>
+    <p class="disc">© <span id="anio">2026</span> Harlynk Technologies</p>
+  </div>
+</footer>
+
+<script src="portada/portada.js"></script>
+</body>
 </html>

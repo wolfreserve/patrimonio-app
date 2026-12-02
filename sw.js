@@ -1,9 +1,8 @@
 // Guarda la app en el teléfono para que abra sin internet.
 // Solo guarda los archivos de la app, nunca tus datos (esos viven cifrados en IndexedDB).
-const VERSION = "patrimonio-v13";
+const VERSION = "patrimonio-v14";
 const ARCHIVOS = [
-  "./",
-  "./index.html",
+  "./app.html",
   "./app.css",
   "./app.js",
   "./manifest.webmanifest",
@@ -38,6 +37,6 @@ self.addEventListener("fetch", (e) => {
         caches.open(VERSION).then((c) => c.put(e.request, copia));
         return r;
       })
-      .catch(() => caches.match(e.request).then((r) => r || caches.match("./index.html"))),
+      .catch(() => caches.match(e.request).then((r) => r || caches.match("./app.html"))),
   );
 });
