@@ -430,7 +430,7 @@
       "tut5Texto": "Todo está cifrado en tu teléfono. Desbloquea con tu PIN o Face ID, y respalda en Google Drive desde Ajustes: los respaldos quedan protegidos con tu contraseña.",
     },
   };
-  const VERSION_APP = "2.1";
+  const VERSION_APP = "2.2";
   let idioma = (() => {
     try {
       return localStorage.getItem("idioma") === "es" ? "es" : "en";
@@ -1214,9 +1214,11 @@
     document.querySelector(".nav")?.remove();
     const nav = document.createElement("nav");
     nav.className = "nav";
-    nav.innerHTML = ["resumen", "cuentas", "metas", "ajustes"]
-      .map((v) => `<button data-v="${v}">${ICONO[v]}${t(v)}</button>`)
-      .join("");
+    nav.innerHTML =
+      `<div class="nav-marca"><img src="iconos/icono-192.png" alt=""><span class="marca"><span class="marca-a">HARLYNK</span> <span class="marca-b">WORTH</span></span></div>` +
+      ["resumen", "cuentas", "metas", "ajustes"]
+        .map((v) => `<button data-v="${v}">${ICONO[v]}${t(v)}</button>`)
+        .join("");
     document.body.appendChild(nav);
     $$("button", nav).forEach((b) => (b.onclick = () => ((vista = b.dataset.v), pintar())));
   }
