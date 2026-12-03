@@ -1,6 +1,6 @@
 // Guarda la app en el teléfono para que abra sin internet.
 // Solo guarda los archivos de la app, nunca tus datos (esos viven cifrados en IndexedDB).
-const VERSION = "patrimonio-v14";
+const VERSION = "patrimonio-v15";
 const ARCHIVOS = [
   "./app.html",
   "./app.css",

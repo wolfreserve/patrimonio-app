@@ -24,6 +24,7 @@
     document.title = TITULOS[l];
     if (guardar) { try { localStorage.setItem("idioma", l); } catch (e) {} }
     calcular();
+    calcularFuturo();
   }
   document.getElementById("idioma").addEventListener("click", function () { ponerIdioma(raiz.lang === "es" ? "en" : "es", true); });
 
@@ -64,10 +65,11 @@
     }
     return parseFloat(v.replace(/[.,]/g, "")) || 0;
   }
-  function dinero(n, corto) {
-    var opc = { style: "currency", currency: moneda.value, maximumFractionDigits: 0 };
+  function dinero(n, corto, cod) {
+    cod = cod || moneda.value;
+    var opc = { style: "currency", currency: cod, maximumFractionDigits: 0 };
     if (corto && Math.abs(n) >= 1e6) { opc.notation = "compact"; opc.maximumFractionDigits = 1; }
-    var loc = raiz.lang === "es" ? (moneda.value === "COP" ? "es-CO" : moneda.value === "MXN" ? "es-MX" : moneda.value === "EUR" ? "es-ES" : "es-US") : "en-US";
+    var loc = raiz.lang === "es" ? (cod === "COP" ? "es-CO" : cod === "MXN" ? "es-MX" : cod === "EUR" ? "es-ES" : "es-US") : "en-US";
     try { return new Intl.NumberFormat(loc, opc).format(n); } catch (e) { return "$" + Math.round(n).toLocaleString(); }
   }
   function valores() {
@@ -146,6 +148,112 @@
   });
   rango.addEventListener("input", calcular);
   moneda.addEventListener("change", calcular);
+
+
+  // ── Calculadora de valor futuro
+  var camposFv = document.querySelectorAll(".js-fv"), monedaFv = $("moneda-fv");
+  var rN = $("fv-n"), rR = $("fv-r"), rI = $("fv-i"), rG = $("fv-g");
+  function valoresFv() {
+    var o = {};
+    camposFv.forEach(function (c) { o[c.dataset.k] = leer(c.value); });
+    return o;
+  }
+  function num(x) { return raiz.lang === "es" ? String(x).replace(".", ",") : String(x); }
+  // Simula mes a mes: interés compuesto mensual, aporte al final de cada mes, aporte sube cada 12 meses.
+  function simular(inicial, mensual, anios, anual, subida) {
+    var r = Math.pow(1 + anual, 1 / 12) - 1, saldo = inicial, aportado = inicial, aporte = mensual;
+    var serie = [{ total: saldo, aportes: aportado }], cruce = -1;
+    for (var m = 1; m <= anios * 12; m++) {
+      saldo = saldo * (1 + r) + aporte;
+      aportado += aporte;
+      if (m % 12 === 0) {
+        serie.push({ total: saldo, aportes: aportado });
+        if (cruce < 0 && saldo - aportado > aportado) cruce = m / 12;
+        aporte *= 1 + subida;
+      }
+    }
+    return { total: saldo, aportes: aportado, serie: serie, cruce: cruce };
+  }
+  function trazo(vals, max, W, H, pad) {
+    return vals.map(function (v, i) {
+      var x = (i / (vals.length - 1)) * W, y = H - pad - (v / max) * (H - pad * 2);
+      return (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+    }).join(" ");
+  }
+  function calcularFuturo() {
+    var v = valoresFv(), n = parseInt(rN.value, 10), R = parseFloat(rR.value) / 100, inf = parseFloat(rI.value) / 100, g = parseFloat(rG.value) / 100;
+    $("fv-n-val").textContent = n;
+    $("fv-r-val").textContent = num(rR.value) + "%";
+    $("fv-i-val").textContent = num(rI.value) + "%";
+    $("fv-g-val").textContent = num(rG.value) + "%";
+    $("fv-anios").textContent = n;
+    document.querySelectorAll(".atajos button").forEach(function (b) { b.classList.toggle("activo", parseFloat(b.dataset.r) === parseFloat(rR.value)); });
+
+    var res = simular(v.inicial, v.mensual, n, R, g), cod = monedaFv.value;
+    var ganancia = res.total - res.aportes;
+    $("fv-total").textContent = dinero(res.total, false, cod);
+    $("fv-aportes").textContent = dinero(res.aportes, true, cod);
+    $("fv-ganancia").textContent = dinero(ganancia, true, cod);
+    $("fv-real").textContent = dinero(res.total / Math.pow(1 + inf, n), true, cod);
+    var t = res.total || 1;
+    $("fv-b-a").style.width = (res.aportes / t) * 100 + "%";
+    $("fv-b-g").style.width = (Math.max(0, ganancia) / t) * 100 + "%";
+
+    var W = 320, H = 120, pad = 8, max = Math.max(1, res.total);
+    var tot = res.serie.map(function (p) { return p.total; }), apo = res.serie.map(function (p) { return p.aportes; });
+    var dT = trazo(tot, max, W, H, pad), dA = trazo(apo, max, W, H, pad);
+    $("fv-linea").setAttribute("d", dT);
+    $("fv-area-total").setAttribute("d", dT + " L" + W + " " + H + " L0 " + H + " Z");
+    $("fv-linea-m").setAttribute("d", dA);
+    $("fv-area-aportes").setAttribute("d", dA + " L" + W + " " + H + " L0 " + H + " Z");
+    $("fv-eje-medio").textContent = "+" + Math.round(n / 2);
+    $("fv-eje-fin").textContent = "+" + n;
+
+    var txt = $("fv-cruce"), b = document.createElement("b");
+    txt.textContent = "";
+    if (res.cruce > 0) {
+      txt.appendChild(document.createTextNode(raiz.lang === "es" ? "Desde el año " : "From year "));
+      b.textContent = res.cruce; txt.appendChild(b);
+      txt.appendChild(document.createTextNode(raiz.lang === "es" ? ", tu dinero gana más que lo que tú pones. Eso es el interés compuesto." : ", your money earns more than you put in. That's compound interest."));
+    } else if (ganancia > 0) {
+      txt.appendChild(document.createTextNode(raiz.lang === "es" ? "Tu dinero crece " : "Your money grows "));
+      b.textContent = num((Math.round((ganancia / Math.max(1, res.aportes)) * 1000) / 10).toFixed(1)) + "%"; txt.appendChild(b);
+      txt.appendChild(document.createTextNode(raiz.lang === "es" ? " sobre lo que aportas. Con más años, el interés compuesto acelera." : " over what you put in. With more years, compounding speeds up."));
+    }
+  }
+  camposFv.forEach(function (c) {
+    c.addEventListener("input", calcularFuturo);
+    c.addEventListener("blur", function () { formatear(c); });
+    c.addEventListener("focus", function () { if (c.value === "0") c.value = ""; c.select(); });
+  });
+  [rN, rR, rI, rG, monedaFv].forEach(function (el) { el.addEventListener("input", calcularFuturo); el.addEventListener("change", calcularFuturo); });
+  document.querySelectorAll(".atajos button").forEach(function (b) {
+    b.addEventListener("click", function () { rR.value = b.dataset.r; calcularFuturo(); });
+  });
+
+  // ── Pestañas de calculadoras
+  var tabs = document.querySelectorAll('.pestanas [role="tab"]');
+  function abrirTab(tab, foco) {
+    tabs.forEach(function (t) {
+      var activa = t === tab;
+      t.setAttribute("aria-selected", activa ? "true" : "false");
+      t.tabIndex = activa ? 0 : -1;
+      var panel = $(t.getAttribute("aria-controls"));
+      panel.hidden = !activa;
+      if (activa) panel.classList.add("visto");
+    });
+    if (foco) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { abrirTab(t); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        abrirTab(tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length], true);
+      }
+    });
+  });
+  if (location.hash === "#valor-futuro") { abrirTab($("tab-futuro")); $("calcula").scrollIntoView(); }
 
   // ── Año del pie
   $("anio").textContent = String(new Date().getFullYear());

@@ -306,3 +306,25 @@ footer nav a:hover { color: var(--tinta); }
   .cierre { padding: 52px 22px; border-radius: 26px; }
   .pie-cols { flex-direction: column; align-items: flex-start; }
 }
+
+/* Calculadoras: pestañas y valor futuro */
+.pestanas { display: flex; gap: 6px; width: fit-content; max-width: 100%; margin: 0 auto 22px; padding: 6px; border-radius: 999px; background: var(--sup); border: 1px solid var(--linea); }
+.pestanas button { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 20px; border-radius: 999px; border: 0; background: transparent; color: var(--tinta-3); font: 700 15px var(--sans); cursor: pointer; transition: background .25s, color .25s; }
+.pestanas button svg { width: 18px; height: 18px; }
+.pestanas button:hover { color: var(--tinta); }
+.pestanas button[aria-selected="true"] { background: var(--verde); color: var(--verde-osc); box-shadow: 0 8px 22px -8px rgba(52, 211, 153, .7); }
+.calc[hidden] { display: none; }
+.b-m { background: linear-gradient(90deg, #6d5bd0, #a99bff); }
+.atajos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.atajos button { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--linea-2); background: var(--bg-2); color: var(--tinta-2); font: 600 13px var(--sans); cursor: pointer; }
+.atajos button:hover, .atajos button.activo { border-color: var(--verde); color: var(--tinta); }
+.proy-linea-m { fill: none; stroke: var(--morado); stroke-width: 2; vector-effect: non-scaling-stroke; }
+@media (max-width: 720px) {
+  .pestanas { width: 100%; border-radius: 18px; }
+  .pestanas button { flex: 1; justify-content: center; padding: 8px 10px; min-height: 52px; font-size: 13.5px; line-height: 1.2; border-radius: 13px; text-align: center; }
+  .pestanas button svg { display: none; }
+}
+.proy-svg path:not(.proy-linea):not(.proy-linea-m) { stroke: none; }
+@media (max-width: 720px) {
+  .ad-fila { flex-direction: column; gap: 6px; }
+}
