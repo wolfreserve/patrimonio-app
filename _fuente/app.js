@@ -157,8 +157,8 @@
       "docAgregado": "Document attached",
       "confirmaBorrarDoc": "Delete \"{n}\"?",
       "bienvenidaTitulo": "Your net worth, private and secure.",
-      "crearCuenta": "Create account",
-      "registroTitulo": "Create your account",
+      "crearCuenta": "Set up this device",
+      "registroTitulo": "Set up this device",
       "migracionCuenta": "Your data is safe. Now create your account to protect it.",
       "correo": "Email",
       "contrasena": "Password",
@@ -356,8 +356,8 @@
       "docAgregado": "Documento adjuntado",
       "confirmaBorrarDoc": "¿Borrar \"{n}\"?",
       "bienvenidaTitulo": "Tu patrimonio, privado y seguro.",
-      "crearCuenta": "Crear cuenta",
-      "registroTitulo": "Crea tu cuenta",
+      "crearCuenta": "Configurar este dispositivo",
+      "registroTitulo": "Configura este dispositivo",
       "migracionCuenta": "Tus datos están a salvo. Ahora crea tu cuenta para protegerlos.",
       "correo": "Correo electrónico",
       "contrasena": "Contraseña",
@@ -2160,6 +2160,7 @@
           ${bioPosible ? `<button class="btn secundario" id="bio">${reg.claves.bio ? t("desactivarBio", { b }) : t("activarBio", { b })}</button>` : ""}
           <button class="btn secundario" id="cambiar-clave">${t("cambiarContrasena")}</button>
           <button class="btn secundario" id="csv">${t("exportarCSV")}</button>
+          <button class="btn secundario" id="cerrar-sesion">${idioma === "es" ? "Cerrar sesión" : "Sign out"}</button>
           <button class="btn peligro" id="borrar">${t("borrarTodo")}</button>
         </div>
         <div class="tarjeta">
@@ -2252,6 +2253,7 @@
         vista = "ajustes";
         pintar();
       });
+    $("#cerrar-sesion").onclick = () => window.HarlynkAcceso?.salir();
     $("#borrar").onclick = async () => {
       if (!confirm(t("confirmaBorrarTodo"))) return;
       if ((prompt(t("escribeBORRAR")) || "").trim().toUpperCase() !== t("palabraBorrar")) return;

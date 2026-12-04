@@ -1,0 +1,12 @@
+{
+ "nota": "Acceso solo por invitación. Cada línea es una invitación cifrada; no contiene contraseñas.",
+ "sal": "H2Y03R1w3V4E0eQBPwbKmA==",
+ "usuarios": [
+  {
+   "id": "/wfzuwpUIZNjeBx/cgcb4ISXn8eBtTp/9o6CERYOpUI=",
+   "sal": "7xfM093k8y1Vz4l4IE5vcA==",
+   "iv": "OayEPOdK8Dh88pK8",
+   "ct": "dBNdi9x6iWt1jlAfkYMx3gwFyV560EzhHepkd8dV9GWgfbcFS8D5Xlo5vBpa7svQ"
+  }
+ ]
+}

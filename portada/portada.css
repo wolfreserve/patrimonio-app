@@ -328,3 +328,20 @@ footer nav a:hover { color: var(--tinta); }
 @media (max-width: 720px) {
   .ad-fila { flex-direction: column; gap: 6px; }
 }
+/* Fase privada: aviso, estado e inicio de sesión */
+.aviso-top { background: #C9A227; color: #1d1602; text-align: center; font-weight: 800; font-size: 14px; padding: 10px 16px; line-height: 1.4; }
+.kicker-estado { background: rgba(201, 162, 39, .16) !important; border-color: rgba(201, 162, 39, .55) !important; color: #f6e3a1 !important; }
+.kicker-estado i { background: #C9A227 !important; }
+.entrar-sec { padding: 64px 0; }
+.login { max-width: 460px; margin: 0 auto; background: var(--sup); border: 1px solid var(--linea-2); border-radius: 22px; padding: 28px; }
+.login h2 { margin: 16px 0 6px; font-size: 28px; }
+.login .sub { color: var(--tinta-2); font-size: 15px; margin: 0 0 6px; }
+.login label { display: block; font-weight: 700; font-size: 14px; margin: 14px 0 6px; }
+.login input[type="text"], .login input[type="password"] { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--linea-2); background: var(--bg-2); color: var(--tinta); font: 600 16px var(--sans); outline: none; box-sizing: border-box; }
+.login input:focus { border-color: var(--verde); box-shadow: 0 0 0 4px rgba(52, 211, 153, .15); }
+.login .recordar { display: flex; gap: 10px; align-items: center; font-weight: 500; color: var(--tinta-2); min-height: 44px; }
+.login .recordar input { width: 20px; height: 20px; accent-color: #34d399; }
+.login .btn-ancho { width: 100%; margin-top: 10px; }
+.login .error { color: var(--rojo); font-weight: 700; font-size: 14px; min-height: 20px; margin: 10px 0 0; }
+.login .invitacion { text-align: center; font-size: 14px; color: var(--tinta-2); margin: 12px 0 0; }
+.login .invitacion a { color: var(--verde); font-weight: 800; }
